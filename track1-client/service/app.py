@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from service.settings import ServiceSettings, validate_settings_or_raise
+from service.admission import BoundedAdmissionController, DeadlineExceededError, OverloadError
 from service.streaming import StreamingBackend
 
 logger = logging.getLogger("inference.service")
@@ -72,10 +73,18 @@ def create_app(settings: Optional[ServiceSettings] = None) -> FastAPI:
         app.state.settings = cfg
         app.state.is_ready = False
         app.state.in_flight = 0
+        event_sink = getattr(app.state, "event_sink", None)
         backend = FakeInferenceBackend(model_id=cfg.model_id)
-        streaming_backend = StreamingBackend(model_id=cfg.model_id)
+        streaming_backend = StreamingBackend(model_id=cfg.model_id, event_sink=event_sink)
+        admission = BoundedAdmissionController(
+            max_concurrent=cfg.max_concurrent_requests,
+            max_queue_size=cfg.max_queue_size,
+            default_deadline_sec=cfg.default_deadline_sec,
+            event_sink=event_sink,
+        )
         app.state.backend = backend
         app.state.streaming_backend = streaming_backend
+        app.state.admission = admission
 
         await backend.load(delay_sec=cfg.startup_delay_sec)
         if not cfg.force_unready:
@@ -132,7 +141,7 @@ def create_app(settings: Optional[ServiceSettings] = None) -> FastAPI:
         if not getattr(app.state, "is_ready", False):
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail={"error_code": "SERVICE_UNREADY", "message": "Model backend is not ready"},
+                detail={"error_code": "MODEL_NOT_READY", "message": "Model backend is not ready"},
             )
         return {"status": "ready", "model_id": cfg.model_id, "in_flight": app.state.in_flight}
 
@@ -141,32 +150,106 @@ def create_app(settings: Optional[ServiceSettings] = None) -> FastAPI:
         if not getattr(app.state, "is_ready", False):
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail={"error_code": "SERVICE_UNREADY", "message": "Model backend is not ready"},
+                detail={"error_code": "SERVICE_UNAVAILABLE", "message": "Model backend is not ready"},
             )
+
+        if len(body.prompt) > cfg.max_prompt_chars:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail={
+                    "error_code": "PROMPT_TOO_LONG",
+                    "message": f"Prompt length {len(body.prompt)} exceeds max_prompt_chars={cfg.max_prompt_chars}.",
+                },
+            )
+        if body.max_new_tokens > cfg.max_new_tokens:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail={
+                    "error_code": "MAX_TOKENS_EXCEEDED",
+                    "message": f"Requested max_new_tokens={body.max_new_tokens} exceeds limit={cfg.max_new_tokens}.",
+                },
+            )
+
+        deadline_header = request.headers.get("X-Request-Deadline-Sec")
+        req_deadline = None
+        if deadline_header is not None:
+            try:
+                req_deadline = float(deadline_header)
+                if req_deadline <= 0:
+                    raise ValueError("Deadline must be positive")
+            except ValueError:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail={
+                        "error_code": "INVALID_DEADLINE",
+                        "message": "X-Request-Deadline-Sec must be a positive number.",
+                    },
+                )
 
         if body.stream:
-            app.state.in_flight += 1
+            async def _admitted_stream():
+                try:
+                    async with app.state.admission.admit(request.state.request_id, deadline_sec=req_deadline) as rem_sec:
+                        app.state.in_flight += 1
+                        def _decrement_in_flight() -> None:
+                            app.state.in_flight = max(0, app.state.in_flight - 1)
+                        try:
+                            async for chunk in app.state.streaming_backend.stream_tokens(
+                                request_id=request.state.request_id,
+                                prompt=body.prompt,
+                                num_chunks=body.num_chunks,
+                                chunk_delay_sec=min(body.chunk_delay_sec, max(0.005, rem_sec / max(1, body.num_chunks + 1))),
+                                fail_on_chunk=body.fail_on_chunk,
+                                request=request,
+                                on_finish=_decrement_in_flight,
+                            ):
+                                yield chunk
+                        except Exception:
+                            _decrement_in_flight()
+                            raise
+                except OverloadError as exc:
+                    err = {
+                        "request_id": request.state.request_id,
+                        "error_code": "OVERLOAD_REJECTED",
+                        "message": str(exc),
+                        "done": True,
+                    }
+                    yield json.dumps(err) + "\n"
+                except DeadlineExceededError as exc:
+                    err = {
+                        "request_id": request.state.request_id,
+                        "error_code": "REQUEST_DEADLINE_EXCEEDED",
+                        "message": str(exc),
+                        "done": True,
+                    }
+                    yield json.dumps(err) + "\n"
 
-            def _decrement_in_flight() -> None:
-                app.state.in_flight = max(0, app.state.in_flight - 1)
+            return StreamingResponse(_admitted_stream(), media_type="application/x-ndjson")
 
-            stream_iter = app.state.streaming_backend.stream_tokens(
-                request_id=request.state.request_id,
-                prompt=body.prompt,
-                num_chunks=body.num_chunks,
-                chunk_delay_sec=body.chunk_delay_sec,
-                fail_on_chunk=body.fail_on_chunk,
-                request=request,
-                on_finish=_decrement_in_flight,
-            )
-            return StreamingResponse(stream_iter, media_type="application/x-ndjson")
-
-        app.state.in_flight += 1
         t0 = time.perf_counter()
         try:
-            output_text, tokens_gen = await app.state.backend.generate(body.prompt, body.max_new_tokens)
-        finally:
-            app.state.in_flight -= 1
+            async with app.state.admission.admit(request.state.request_id, deadline_sec=req_deadline):
+                app.state.in_flight += 1
+                try:
+                    output_text, tokens_gen = await app.state.backend.generate(body.prompt, body.max_new_tokens)
+                finally:
+                    app.state.in_flight = max(0, app.state.in_flight - 1)
+        except OverloadError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail={
+                    "error_code": "OVERLOAD_REJECTED",
+                    "message": str(exc),
+                },
+            )
+        except DeadlineExceededError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+                detail={
+                    "error_code": "REQUEST_DEADLINE_EXCEEDED",
+                    "message": str(exc),
+                },
+            )
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 3)
 
         return GenerateResponse(

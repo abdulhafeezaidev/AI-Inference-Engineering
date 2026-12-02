@@ -56,32 +56,52 @@ async def test_normal_stream_five_chunks(app_with_events):
 
 @pytest.mark.asyncio
 async def test_client_cancellation_after_two_chunks(app_with_events):
+    import socket
+    import uvicorn
+
     app, events = app_with_events
-    transport = httpx.ASGITransport(app=app)
-    received = []
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
 
-    async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as client:
-        async with client.stream(
-            "POST",
-            "/generate",
-            headers={"X-Request-ID": "req-cancel-02"},
-            json={"prompt": "Cancel me early", "stream": True, "num_chunks": 5, "chunk_delay_sec": 0.03},
-        ) as resp:
-            assert resp.status_code == 200
-            async for line in resp.aiter_lines():
-                if line:
-                    received.append(json.loads(line))
-                    if len(received) == 2:
-                        break  # Client closes stream after 2 chunks
+    config = uvicorn.Config(app, host="127.0.0.1", port=port, log_level="error")
+    server = uvicorn.Server(config)
+    server_task = asyncio.create_task(server.serve())
 
-    await asyncio.sleep(0.05)
+    try:
+        for _ in range(50):
+            if server.started:
+                break
+            await asyncio.sleep(0.01)
+        app.state.streaming_backend.event_sink = events.append
 
-    assert len(received) == 2
-    assert len(app.state.streaming_backend.active_tasks) == 0
-    assert app.state.in_flight == 0
+        received = []
+        async with httpx.AsyncClient(base_url=f"http://127.0.0.1:{port}") as client:
+            async with client.stream(
+                "POST",
+                "/generate",
+                headers={"X-Request-ID": "req-cancel-02"},
+                json={"prompt": "Cancel me early", "stream": True, "num_chunks": 5, "chunk_delay_sec": 0.05},
+            ) as resp:
+                assert resp.status_code == 200
+                async for line in resp.aiter_lines():
+                    if line:
+                        received.append(json.loads(line))
+                        if len(received) == 2:
+                            break  # Client closes TCP stream after 2 chunks
 
-    req_events = [e["event"] for e in events if e.get("request_id") == "req-cancel-02"]
-    assert "backend_task_cancelled" in req_events
+        await asyncio.sleep(0.1)
+
+        assert len(received) == 2
+        assert len(app.state.streaming_backend.active_tasks) == 0
+        assert app.state.in_flight == 0
+
+        req_events = [e["event"] for e in events if e.get("request_id") == "req-cancel-02"]
+        assert "backend_task_cancelled" in req_events
+    finally:
+        server.should_exit = True
+        await server_task
     assert "stream_terminated" in req_events
 
 

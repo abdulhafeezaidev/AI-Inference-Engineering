@@ -30,6 +30,7 @@ class StreamingBackend:
     async def _produce_chunks(
         self,
         queue: asyncio.Queue,
+        can_produce: asyncio.Event,
         request_id: str,
         prompt: str,
         num_chunks: int,
@@ -38,6 +39,8 @@ class StreamingBackend:
     ) -> None:
         try:
             for idx in range(1, num_chunks + 1):
+                await can_produce.wait()
+                can_produce.clear()
                 if chunk_delay_sec > 0:
                     await asyncio.sleep(chunk_delay_sec)
 
@@ -84,10 +87,13 @@ class StreamingBackend:
         on_finish: Optional[Callable[[], None]] = None,
     ) -> AsyncGenerator[str, None]:
         t0 = time.perf_counter()
-        queue: asyncio.Queue = asyncio.Queue()
+        queue: asyncio.Queue = asyncio.Queue(maxsize=1)
+        can_produce = asyncio.Event()
+        can_produce.set()
         task = asyncio.create_task(
             self._produce_chunks(
                 queue=queue,
+                can_produce=can_produce,
                 request_id=request_id,
                 prompt=prompt,
                 num_chunks=num_chunks,
@@ -122,6 +128,11 @@ class StreamingBackend:
                 if kind == "chunk":
                     emitted += 1
                     yield json.dumps(payload) + "\n"
+                    await asyncio.sleep(0)
+                    if request is not None and await request.is_disconnected():
+                        terminal_state = "client_disconnected"
+                        break
+                    can_produce.set()
                 elif kind == "done":
                     terminal_state = "completed"
                     break
@@ -144,12 +155,12 @@ class StreamingBackend:
             })
             raise
         finally:
-            if not task.done():
-                task.cancel()
-                await asyncio.gather(task, return_exceptions=True)
-            self.active_tasks.discard(task)
             if on_finish is not None:
                 on_finish()
+            self.active_tasks.discard(task)
+            if not task.done():
+                task.cancel()
+                await asyncio.shield(asyncio.gather(task, return_exceptions=True))
             elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 3)
             self._emit_event({
                 "event": "stream_terminated",
