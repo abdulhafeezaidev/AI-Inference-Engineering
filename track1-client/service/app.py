@@ -1,9 +1,11 @@
 import asyncio
 import json
 import logging
+import os
 import time
 import uuid
 from contextlib import asynccontextmanager
+from dataclasses import asdict
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Request, status
@@ -11,8 +13,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from service.settings import ServiceSettings, validate_settings_or_raise
 from service.admission import BoundedAdmissionController, DeadlineExceededError, OverloadError
+from service.lifecycle import ServiceLifecycle, ServiceState
+from service.settings import ServiceSettings, validate_settings_or_raise
 from service.streaming import StreamingBackend
 
 logger = logging.getLogger("inference.service")
@@ -67,10 +70,13 @@ class ErrorDetail(BaseModel):
 
 def create_app(settings: Optional[ServiceSettings] = None) -> FastAPI:
     cfg = settings or validate_settings_or_raise()
+    drain_timeout_sec = float(os.getenv("INFERENCE_DRAIN_TIMEOUT_SEC", "5.0"))
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.settings = cfg
+        lifecycle = ServiceLifecycle(log_path="logs/day53-drain.jsonl")
+        app.state.lifecycle = lifecycle
         app.state.is_ready = False
         app.state.in_flight = 0
         event_sink = getattr(app.state, "event_sink", None)
@@ -88,18 +94,37 @@ def create_app(settings: Optional[ServiceSettings] = None) -> FastAPI:
 
         await backend.load(delay_sec=cfg.startup_delay_sec)
         if not cfg.force_unready:
+            lifecycle.mark_ready()
             app.state.is_ready = True
-        logger.info(json.dumps({"event": "startup_complete", "model_id": cfg.model_id, "is_ready": app.state.is_ready}))
+        logger.info(
+            json.dumps(
+                {
+                    "event": "startup_complete",
+                    "model_id": cfg.model_id,
+                    "state": lifecycle.state.value,
+                    "is_ready": lifecycle.is_ready(),
+                }
+            )
+        )
         try:
             yield
         finally:
             app.state.is_ready = False
+            report = await lifecycle.drain(timeout_sec=drain_timeout_sec)
             for task in list(streaming_backend.active_tasks):
                 task.cancel()
             if streaming_backend.active_tasks:
                 await asyncio.gather(*streaming_backend.active_tasks, return_exceptions=True)
             await backend.unload()
-            logger.info(json.dumps({"event": "shutdown_complete", "in_flight_remaining": app.state.in_flight}))
+            logger.info(
+                json.dumps(
+                    {
+                        "event": "shutdown_complete",
+                        "drain_report": asdict(report),
+                        "in_flight_remaining": lifecycle.in_flight,
+                    }
+                )
+            )
 
     app = FastAPI(title=cfg.app_name, lifespan=lifespan)
 
@@ -134,23 +159,38 @@ def create_app(settings: Optional[ServiceSettings] = None) -> FastAPI:
 
     @app.get("/healthz")
     async def healthz():
-        return {"status": "alive", "app": cfg.app_name}
+        lifecycle: ServiceLifecycle = app.state.lifecycle
+        if not lifecycle.is_live():
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail={"error_code": "SERVICE_STOPPED", "message": "Service has stopped"},
+            )
+        return {"status": "alive", "state": lifecycle.state.value, "app": cfg.app_name}
 
     @app.get("/readyz")
     async def readyz():
-        if not getattr(app.state, "is_ready", False):
+        lifecycle: ServiceLifecycle = app.state.lifecycle
+        if not lifecycle.is_ready():
+            code = "SERVICE_DRAINING" if lifecycle.state == ServiceState.DRAINING else "MODEL_NOT_READY"
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail={"error_code": "MODEL_NOT_READY", "message": "Model backend is not ready"},
+                detail={"error_code": code, "message": f"Service is in state '{lifecycle.state.value}'"},
             )
-        return {"status": "ready", "model_id": cfg.model_id, "in_flight": app.state.in_flight}
+        return {
+            "status": "ready",
+            "state": lifecycle.state.value,
+            "model_id": cfg.model_id,
+            "in_flight": lifecycle.in_flight,
+        }
 
     @app.post("/generate")
     async def generate(body: GenerateRequest, request: Request):
-        if not getattr(app.state, "is_ready", False):
+        lifecycle: ServiceLifecycle = app.state.lifecycle
+        if not lifecycle.is_ready():
+            code = "SERVICE_DRAINING" if lifecycle.state == ServiceState.DRAINING else "SERVICE_UNAVAILABLE"
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail={"error_code": "SERVICE_UNAVAILABLE", "message": "Model backend is not ready"},
+                detail={"error_code": code, "message": f"Service is not ready (state={lifecycle.state.value})"},
             )
 
         if len(body.prompt) > cfg.max_prompt_chars:
@@ -186,28 +226,38 @@ def create_app(settings: Optional[ServiceSettings] = None) -> FastAPI:
                     },
                 )
 
+        if not lifecycle.try_accept_request():
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail={"error_code": "SERVICE_DRAINING", "message": "Service is draining and rejecting new requests"},
+            )
+        app.state.in_flight = lifecycle.in_flight
+
         if body.stream:
+            finished = False
+
+            def _finish_once() -> None:
+                nonlocal finished
+                if not finished:
+                    finished = True
+                    lifecycle.finish_request()
+                    app.state.in_flight = lifecycle.in_flight
+
             async def _admitted_stream():
                 try:
                     async with app.state.admission.admit(request.state.request_id, deadline_sec=req_deadline) as rem_sec:
-                        app.state.in_flight += 1
-                        def _decrement_in_flight() -> None:
-                            app.state.in_flight = max(0, app.state.in_flight - 1)
-                        try:
-                            async for chunk in app.state.streaming_backend.stream_tokens(
-                                request_id=request.state.request_id,
-                                prompt=body.prompt,
-                                num_chunks=body.num_chunks,
-                                chunk_delay_sec=min(body.chunk_delay_sec, max(0.005, rem_sec / max(1, body.num_chunks + 1))),
-                                fail_on_chunk=body.fail_on_chunk,
-                                request=request,
-                                on_finish=_decrement_in_flight,
-                            ):
-                                yield chunk
-                        except Exception:
-                            _decrement_in_flight()
-                            raise
+                        async for chunk in app.state.streaming_backend.stream_tokens(
+                            request_id=request.state.request_id,
+                            prompt=body.prompt,
+                            num_chunks=body.num_chunks,
+                            chunk_delay_sec=min(body.chunk_delay_sec, max(0.005, rem_sec / max(1, body.num_chunks + 1))),
+                            fail_on_chunk=body.fail_on_chunk,
+                            request=request,
+                            on_finish=_finish_once,
+                        ):
+                            yield chunk
                 except OverloadError as exc:
+                    _finish_once()
                     err = {
                         "request_id": request.state.request_id,
                         "error_code": "OVERLOAD_REJECTED",
@@ -216,6 +266,7 @@ def create_app(settings: Optional[ServiceSettings] = None) -> FastAPI:
                     }
                     yield json.dumps(err) + "\n"
                 except DeadlineExceededError as exc:
+                    _finish_once()
                     err = {
                         "request_id": request.state.request_id,
                         "error_code": "REQUEST_DEADLINE_EXCEEDED",
@@ -223,33 +274,29 @@ def create_app(settings: Optional[ServiceSettings] = None) -> FastAPI:
                         "done": True,
                     }
                     yield json.dumps(err) + "\n"
+                finally:
+                    _finish_once()
 
             return StreamingResponse(_admitted_stream(), media_type="application/x-ndjson")
 
         t0 = time.perf_counter()
         try:
             async with app.state.admission.admit(request.state.request_id, deadline_sec=req_deadline):
-                app.state.in_flight += 1
-                try:
-                    output_text, tokens_gen = await app.state.backend.generate(body.prompt, body.max_new_tokens)
-                finally:
-                    app.state.in_flight = max(0, app.state.in_flight - 1)
+                output_text, tokens_gen = await app.state.backend.generate(body.prompt, body.max_new_tokens)
         except OverloadError as exc:
             raise HTTPException(
                 status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                detail={
-                    "error_code": "OVERLOAD_REJECTED",
-                    "message": str(exc),
-                },
+                detail={"error_code": "OVERLOAD_REJECTED", "message": str(exc)},
             )
         except DeadlineExceededError as exc:
             raise HTTPException(
                 status_code=status.HTTP_504_GATEWAY_TIMEOUT,
-                detail={
-                    "error_code": "REQUEST_DEADLINE_EXCEEDED",
-                    "message": str(exc),
-                },
+                detail={"error_code": "REQUEST_DEADLINE_EXCEEDED", "message": str(exc)},
             )
+        finally:
+            lifecycle.finish_request()
+            app.state.in_flight = lifecycle.in_flight
+
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 3)
 
         return GenerateResponse(
