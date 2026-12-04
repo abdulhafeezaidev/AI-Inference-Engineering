@@ -160,7 +160,10 @@ class StreamingBackend:
             self.active_tasks.discard(task)
             if not task.done():
                 task.cancel()
-                await asyncio.shield(asyncio.gather(task, return_exceptions=True))
+                try:
+                    await asyncio.shield(asyncio.gather(task, return_exceptions=True))
+                except asyncio.CancelledError:
+                    pass
             elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 3)
             self._emit_event({
                 "event": "stream_terminated",
