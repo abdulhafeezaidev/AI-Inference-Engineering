@@ -1,0 +1,29 @@
+{"ts": 1796390698.6081, "request_id": "req-gate-01-valid", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 20}
+{"ts": 1796390698.6103, "request_id": "req-gate-01-valid", "state": "started", "model_id": "fake-llm-v1"}
+{"ts": 1796390698.6313, "request_id": "req-gate-01-valid", "state": "completed", "model_id": "fake-llm-v1", "tokens_generated": 7, "duration_ms": 23.192, "reason": "ok"}
+{"ts": 1796390698.6608, "request_id": "req-gate-03-slow-backend", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 19}
+{"ts": 1796390698.663, "request_id": "req-gate-03-slow-backend", "state": "started", "model_id": "fake-llm-v1"}
+{"ts": 1796390698.7596, "request_id": "req-gate-03-slow-backend", "state": "first_chunk", "model_id": "fake-llm-v1", "duration_ms": 98.795}
+{"ts": 1796390698.9293, "request_id": "req-gate-03-slow-backend", "state": "completed", "model_id": "fake-llm-v1", "tokens_generated": 3, "duration_ms": 268.503, "reason": "stream_completed"}
+{"ts": 1796390698.9444, "request_id": "req-gate-04-slow-client", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 18}
+{"ts": 1796390698.9467, "request_id": "req-gate-04-slow-client", "state": "started", "model_id": "fake-llm-v1"}
+{"ts": 1796390698.9687, "request_id": "req-gate-04-slow-client", "state": "first_chunk", "model_id": "fake-llm-v1", "duration_ms": 24.249}
+{"ts": 1796390699.0085, "request_id": "req-gate-04-slow-client", "state": "completed", "model_id": "fake-llm-v1", "tokens_generated": 4, "duration_ms": 64.074, "reason": "stream_completed"}
+{"ts": 1796390699.2313, "request_id": "req-gate-holder", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 16}
+{"ts": 1796390699.2379, "request_id": "req-gate-holder", "state": "started", "model_id": "fake-llm-v1"}
+{"ts": 1796390699.2858, "request_id": "req-gate-05-timeout", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 20}
+{"ts": 1796390699.2906, "request_id": "req-gate-06-overload", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 22}
+{"ts": 1796390699.2987, "request_id": "req-gate-06-overload", "state": "rejected", "model_id": "fake-llm-v1", "duration_ms": 8.088, "reason": "overload", "error_code": "OVERLOAD_REJECTED"}
+{"ts": 1796390699.3188, "request_id": "req-gate-holder", "state": "first_chunk", "model_id": "fake-llm-v1", "duration_ms": 87.548}
+{"ts": 1796390699.3244, "request_id": "req-gate-05-timeout", "state": "timed_out", "model_id": "fake-llm-v1", "duration_ms": 38.565, "reason": "deadline_exceeded", "error_code": "REQUEST_DEADLINE_EXCEEDED"}
+{"ts": 1796390699.5569, "request_id": "req-gate-holder", "state": "completed", "model_id": "fake-llm-v1", "tokens_generated": 5, "duration_ms": 325.657, "reason": "stream_completed"}
+{"ts": 1796390699.5684, "request_id": "req-gate-07-cancel", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 21}
+{"ts": 1796390699.5743, "request_id": "req-gate-07-cancel", "state": "started", "model_id": "fake-llm-v1"}
+{"ts": 1796390699.6365, "request_id": "req-gate-07-cancel", "state": "first_chunk", "model_id": "fake-llm-v1", "duration_ms": 68.024}
+{"ts": 1796390699.6993, "request_id": "req-gate-07-cancel", "state": "cancelled", "model_id": "fake-llm-v1", "tokens_generated": 2, "duration_ms": 130.873, "reason": "client_cancelled"}
+{"ts": 1796390699.7831, "request_id": "req-gate-08-drain-inflight", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 19}
+{"ts": 1796390699.7852, "request_id": "req-gate-08-drain-inflight", "state": "started", "model_id": "fake-llm-v1"}
+{"ts": 1796390699.8546, "request_id": "req-gate-08-drain-inflight", "state": "first_chunk", "model_id": "fake-llm-v1", "duration_ms": 71.474}
+{"ts": 1796390699.8572, "request_id": "req-gate-09-drain-reject", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 21}
+{"ts": 1796390699.8682, "request_id": "req-gate-09-drain-reject", "state": "rejected", "model_id": "fake-llm-v1", "duration_ms": 11.015, "reason": "service_state_draining", "error_code": "SERVICE_DRAINING"}
+{"ts": 1796390700.0397, "request_id": "req-gate-08-drain-inflight", "state": "completed", "model_id": "fake-llm-v1", "tokens_generated": 4, "duration_ms": 256.606, "reason": "stream_completed"}

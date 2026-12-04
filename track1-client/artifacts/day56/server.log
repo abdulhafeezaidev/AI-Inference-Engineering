@@ -1,0 +1,22 @@
+INFO:     Started server process [2655]
+INFO:     Waiting for application startup.
+{"event": "startup_complete", "model_id": "fake-llm-v1", "state": "ready", "is_ready": true}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8016 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49738 - "GET /readyz HTTP/1.1" 200 OK
+{"event": "admission_granted", "request_id": "req-day56-sigterm-01", "in_flight": 1, "queued": 0, "remaining_deadline_sec": 1.9999}
+{"event": "stream_started", "request_id": "req-day56-sigterm-01", "num_chunks": 4}
+INFO:     127.0.0.1:49750 - "POST /generate HTTP/1.1" 200 OK
+{"event": "chunk_emitted", "request_id": "req-day56-sigterm-01", "chunk_index": 1}
+INFO:     Shutting down
+{"event": "chunk_emitted", "request_id": "req-day56-sigterm-01", "chunk_index": 2}
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+{"event": "chunk_emitted", "request_id": "req-day56-sigterm-01", "chunk_index": 3}
+{"event": "chunk_emitted", "request_id": "req-day56-sigterm-01", "chunk_index": 4}
+{"event": "backend_task_cleanup", "request_id": "req-day56-sigterm-01"}
+{"event": "stream_terminated", "request_id": "req-day56-sigterm-01", "terminal_state": "completed", "chunks_emitted": 4, "latency_ms": 618.226, "active_tasks_remaining": 0}
+{"event": "admission_released", "request_id": "req-day56-sigterm-01", "in_flight": 0, "queued": 0}
+INFO:     Waiting for application shutdown.
+{"event": "shutdown_complete", "drain_report": {"initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0033, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}, "in_flight_remaining": 0}
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2655]
