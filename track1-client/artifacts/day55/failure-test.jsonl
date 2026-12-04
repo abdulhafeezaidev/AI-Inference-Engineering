@@ -1,0 +1,9 @@
+{"ts": 1796389888.518, "request_id": "req-fail-holder", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 18}
+{"ts": 1796389888.5212, "request_id": "req-fail-holder", "state": "started", "model_id": "fake-llm-v1"}
+{"ts": 1796389888.5397, "request_id": "req-fail-overload", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 19}
+{"ts": 1796389888.5522, "request_id": "req-fail-overload", "state": "rejected", "model_id": "fake-llm-v1", "duration_ms": 12.498, "reason": "overload", "error_code": "OVERLOAD_REJECTED"}
+{"ts": 1796389888.6503, "request_id": "req-fail-holder", "state": "first_chunk", "model_id": "fake-llm-v1", "duration_ms": 132.311}
+{"ts": 1796389888.8189, "request_id": "req-fail-holder", "state": "completed", "model_id": "fake-llm-v1", "tokens_generated": 3, "duration_ms": 300.894, "reason": "stream_completed"}
+{"ts": 1796389888.8243, "request_id": "req-fail-recovered", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 16}
+{"ts": 1796389888.8349, "request_id": "req-fail-recovered", "state": "started", "model_id": "fake-llm-v1"}
+{"ts": 1796389888.8547, "request_id": "req-fail-recovered", "state": "completed", "model_id": "fake-llm-v1", "tokens_generated": 6, "duration_ms": 30.367, "reason": "ok"}
