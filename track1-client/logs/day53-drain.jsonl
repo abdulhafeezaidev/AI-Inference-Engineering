@@ -170,3 +170,77 @@
 {"ts": 1796390748.1375, "event": "state_transition", "to_state": "ready"}
 {"ts": 1796390748.1843, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
 {"ts": 1796390748.1898, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0053, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461834.5792, "event": "state_init", "state": "starting"}
+{"ts": 1796461834.6201, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461834.6226, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0024, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461834.6369, "event": "state_init", "state": "starting"}
+{"ts": 1796461834.6429, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461834.687, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461834.6896, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0025, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461834.7058, "event": "state_init", "state": "starting"}
+{"ts": 1796461834.7137, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461834.7653, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461834.7677, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0026, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461834.7969, "event": "state_init", "state": "starting"}
+{"ts": 1796461834.8006, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461834.8172, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461834.8245, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0072, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461834.8397, "event": "state_init", "state": "starting"}
+{"ts": 1796461834.8453, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461834.9331, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461834.9357, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0026, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461834.9509, "event": "state_init", "state": "starting"}
+{"ts": 1796461834.96, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461835.7449, "event": "state_init", "state": "starting"}
+{"ts": 1796461835.7493, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461836.8444, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461836.847, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.003, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461836.8611, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461836.8724, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0108, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461836.8897, "event": "state_init", "state": "starting"}
+{"ts": 1796461836.8971, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461836.9632, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461836.9656, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0026, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461836.9802, "event": "state_init", "state": "starting"}
+{"ts": 1796461836.9903, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461837.2246, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461837.2274, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0027, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461878.203, "event": "state_init", "state": "starting"}
+{"ts": 1796461878.2065, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461878.5865, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461878.5894, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.003, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461880.6626, "event": "state_init", "state": "starting"}
+{"ts": 1796461880.6983, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461880.7026, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0031, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461880.7179, "event": "state_init", "state": "starting"}
+{"ts": 1796461880.7255, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461880.7685, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461880.773, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0031, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461880.7907, "event": "state_init", "state": "starting"}
+{"ts": 1796461880.7959, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461880.853, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461880.8564, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0025, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461880.8745, "event": "state_init", "state": "starting"}
+{"ts": 1796461880.8796, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461880.8945, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461880.9011, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0065, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461880.9173, "event": "state_init", "state": "starting"}
+{"ts": 1796461880.9254, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461881.0116, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461881.0144, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0028, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461881.0296, "event": "state_init", "state": "starting"}
+{"ts": 1796461881.0371, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461881.3479, "event": "state_init", "state": "starting"}
+{"ts": 1796461881.3515, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461882.1043, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461882.107, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0035, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461882.118, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461882.1291, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0107, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461882.1468, "event": "state_init", "state": "starting"}
+{"ts": 1796461882.156, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461882.2243, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461882.2265, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0023, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}
+{"ts": 1796461882.2404, "event": "state_init", "state": "starting"}
+{"ts": 1796461882.2484, "event": "state_transition", "to_state": "ready"}
+{"ts": 1796461882.4826, "event": "drain_started", "state": "draining", "initial_in_flight": 0, "drain_timeout_sec": 5.0}
+{"ts": 1796461882.4852, "event": "drain_finished", "initial_in_flight": 0, "completed_during_drain": 0, "expired_in_flight": 0, "elapsed_sec": 0.0028, "drain_timeout_sec": 5.0, "reason": "drained_cleanly", "final_state": "stopped"}

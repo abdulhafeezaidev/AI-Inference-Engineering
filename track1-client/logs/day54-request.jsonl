@@ -29,3 +29,53 @@
 {"ts": 1796389199.6138, "request_id": "req-slow-04", "state": "started", "model_id": "stub-llama-8b"}
 {"ts": 1796389199.6441, "request_id": "req-slow-04", "state": "first_chunk", "model_id": "stub-llama-8b", "duration_ms": 32.981}
 {"ts": 1796389199.7345, "request_id": "req-slow-04", "state": "completed", "model_id": "stub-llama-8b", "tokens_generated": 5, "duration_ms": 123.365, "reason": "stream_completed"}
+{"ts": 1796461834.6065, "request_id": "req-dcd2491f2ec6", "state": "accepted", "model_id": "fake-7b", "prompt_chars": 5}
+{"ts": 1796461834.6084, "request_id": "req-dcd2491f2ec6", "state": "rejected", "model_id": "fake-7b", "duration_ms": 1.881, "reason": "service_state_starting", "error_code": "SERVICE_UNAVAILABLE"}
+{"ts": 1796461834.6628, "request_id": "req-custom-50", "state": "accepted", "model_id": "fake-7b", "prompt_chars": 16}
+{"ts": 1796461834.6651, "request_id": "req-custom-50", "state": "started", "model_id": "fake-7b"}
+{"ts": 1796461834.6796, "request_id": "req-custom-50", "state": "completed", "model_id": "fake-7b", "tokens_generated": 6, "duration_ms": 16.706, "reason": "ok"}
+{"ts": 1796461834.7335, "request_id": "req-b19ebb80dd82", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 27}
+{"ts": 1796461834.7354, "request_id": "req-b19ebb80dd82", "state": "rejected", "model_id": "fake-llm-v1", "duration_ms": 1.91, "reason": "prompt_too_long", "error_code": "PROMPT_TOO_LONG"}
+{"ts": 1796461834.7494, "request_id": "req-164734604aa3", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 5}
+{"ts": 1796461834.7532, "request_id": "req-164734604aa3", "state": "rejected", "model_id": "fake-llm-v1", "duration_ms": 3.753, "reason": "max_tokens_exceeded", "error_code": "MAX_TOKENS_EXCEEDED"}
+{"ts": 1796461834.8594, "request_id": "req-normal-01", "state": "accepted", "model_id": "stub-llama-8b", "prompt_chars": 16}
+{"ts": 1796461834.8628, "request_id": "req-normal-01", "state": "started", "model_id": "stub-llama-8b"}
+{"ts": 1796461834.8817, "request_id": "req-normal-01", "state": "first_chunk", "model_id": "stub-llama-8b", "duration_ms": 22.3}
+{"ts": 1796461834.9272, "request_id": "req-normal-01", "state": "completed", "model_id": "stub-llama-8b", "tokens_generated": 5, "duration_ms": 67.832, "reason": "stream_completed"}
+{"ts": 1796461836.4462, "request_id": "req-cancel-02", "state": "accepted", "model_id": "stub-llama-8b", "prompt_chars": 15}
+{"ts": 1796461836.4484, "request_id": "req-cancel-02", "state": "started", "model_id": "stub-llama-8b"}
+{"ts": 1796461836.5094, "request_id": "req-cancel-02", "state": "first_chunk", "model_id": "stub-llama-8b", "duration_ms": 63.197}
+{"ts": 1796461836.5711, "request_id": "req-cancel-02", "state": "cancelled", "model_id": "stub-llama-8b", "tokens_generated": 2, "duration_ms": 124.912, "reason": "client_cancelled"}
+{"ts": 1796461836.9125, "request_id": "req-err-03", "state": "accepted", "model_id": "stub-llama-8b", "prompt_chars": 21}
+{"ts": 1796461836.9147, "request_id": "req-err-03", "state": "started", "model_id": "stub-llama-8b"}
+{"ts": 1796461836.9341, "request_id": "req-err-03", "state": "first_chunk", "model_id": "stub-llama-8b", "duration_ms": 21.6}
+{"ts": 1796461836.9586, "request_id": "req-err-03", "state": "completed", "model_id": "stub-llama-8b", "tokens_generated": 3, "duration_ms": 46.078, "reason": "stream_completed"}
+{"ts": 1796461837.0054, "request_id": "req-slow-04", "state": "accepted", "model_id": "stub-llama-8b", "prompt_chars": 18}
+{"ts": 1796461837.0075, "request_id": "req-slow-04", "state": "started", "model_id": "stub-llama-8b"}
+{"ts": 1796461837.0388, "request_id": "req-slow-04", "state": "first_chunk", "model_id": "stub-llama-8b", "duration_ms": 33.396}
+{"ts": 1796461837.1254, "request_id": "req-slow-04", "state": "completed", "model_id": "stub-llama-8b", "tokens_generated": 5, "duration_ms": 120.068, "reason": "stream_completed"}
+{"ts": 1796461880.6826, "request_id": "req-ac84198fecb7", "state": "accepted", "model_id": "fake-7b", "prompt_chars": 5}
+{"ts": 1796461880.6848, "request_id": "req-ac84198fecb7", "state": "rejected", "model_id": "fake-7b", "duration_ms": 2.22, "reason": "service_state_starting", "error_code": "SERVICE_UNAVAILABLE"}
+{"ts": 1796461880.7454, "request_id": "req-custom-50", "state": "accepted", "model_id": "fake-7b", "prompt_chars": 16}
+{"ts": 1796461880.7472, "request_id": "req-custom-50", "state": "started", "model_id": "fake-7b"}
+{"ts": 1796461880.7618, "request_id": "req-custom-50", "state": "completed", "model_id": "fake-7b", "tokens_generated": 6, "duration_ms": 16.361, "reason": "ok"}
+{"ts": 1796461880.8156, "request_id": "req-b0449060656d", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 27}
+{"ts": 1796461880.8179, "request_id": "req-b0449060656d", "state": "rejected", "model_id": "fake-llm-v1", "duration_ms": 2.273, "reason": "prompt_too_long", "error_code": "PROMPT_TOO_LONG"}
+{"ts": 1796461880.8336, "request_id": "req-67d3b3c879f6", "state": "accepted", "model_id": "fake-llm-v1", "prompt_chars": 5}
+{"ts": 1796461880.8381, "request_id": "req-67d3b3c879f6", "state": "rejected", "model_id": "fake-llm-v1", "duration_ms": 4.523, "reason": "max_tokens_exceeded", "error_code": "MAX_TOKENS_EXCEEDED"}
+{"ts": 1796461880.9406, "request_id": "req-normal-01", "state": "accepted", "model_id": "stub-llama-8b", "prompt_chars": 16}
+{"ts": 1796461880.9432, "request_id": "req-normal-01", "state": "started", "model_id": "stub-llama-8b"}
+{"ts": 1796461880.9612, "request_id": "req-normal-01", "state": "first_chunk", "model_id": "stub-llama-8b", "duration_ms": 20.635}
+{"ts": 1796461881.0067, "request_id": "req-normal-01", "state": "completed", "model_id": "stub-llama-8b", "tokens_generated": 5, "duration_ms": 66.134, "reason": "stream_completed"}
+{"ts": 1796461881.7035, "request_id": "req-cancel-02", "state": "accepted", "model_id": "stub-llama-8b", "prompt_chars": 15}
+{"ts": 1796461881.7061, "request_id": "req-cancel-02", "state": "started", "model_id": "stub-llama-8b"}
+{"ts": 1796461881.767, "request_id": "req-cancel-02", "state": "first_chunk", "model_id": "stub-llama-8b", "duration_ms": 63.44}
+{"ts": 1796461881.8284, "request_id": "req-cancel-02", "state": "cancelled", "model_id": "stub-llama-8b", "tokens_generated": 2, "duration_ms": 124.909, "reason": "client_cancelled"}
+{"ts": 1796461882.1719, "request_id": "req-err-03", "state": "accepted", "model_id": "stub-llama-8b", "prompt_chars": 21}
+{"ts": 1796461882.1754, "request_id": "req-err-03", "state": "started", "model_id": "stub-llama-8b"}
+{"ts": 1796461882.1958, "request_id": "req-err-03", "state": "first_chunk", "model_id": "stub-llama-8b", "duration_ms": 23.953}
+{"ts": 1796461882.22, "request_id": "req-err-03", "state": "completed", "model_id": "stub-llama-8b", "tokens_generated": 3, "duration_ms": 48.069, "reason": "stream_completed"}
+{"ts": 1796461882.2637, "request_id": "req-slow-04", "state": "accepted", "model_id": "stub-llama-8b", "prompt_chars": 18}
+{"ts": 1796461882.266, "request_id": "req-slow-04", "state": "started", "model_id": "stub-llama-8b"}
+{"ts": 1796461882.2965, "request_id": "req-slow-04", "state": "first_chunk", "model_id": "stub-llama-8b", "duration_ms": 32.774}
+{"ts": 1796461882.3835, "request_id": "req-slow-04", "state": "completed", "model_id": "stub-llama-8b", "tokens_generated": 5, "duration_ms": 119.864, "reason": "stream_completed"}
