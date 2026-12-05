@@ -1,0 +1,9 @@
+metric_name,prometheus_type,unit,allowed_labels,label_cardinality_bound,unsafe_excluded_labels,operational_question
+inference_requests_total,counter,requests,"model,endpoint,outcome",<= 20,"request_id,prompt,client_ip,user_id","At what rate are requests arriving and finishing by terminal outcome (completed, cancelled, timed_out, rejected, failed)?"
+inference_active_requests,gauge,requests,"model,stage",<= 8,"request_id,prompt,user_id","How many requests are currently queued or executing in-flight right now?"
+inference_queue_depth,gauge,requests,"model",<= 4,"request_id,prompt,user_id","Is admission queueing building up toward the BoundedAdmissionController queue cap?"
+inference_errors_total,counter,errors,"model,error_code",<= 32,"request_id,error_message,prompt","Which bounded failure class (OVERLOAD_REJECTED, REQUEST_DEADLINE_EXCEEDED, VALIDATION_ERROR, etc.) is spiking?"
+inference_ttft_seconds,histogram,seconds,"model,outcome",<= 16,"request_id,prompt_chars,user_id","How are Time-To-First-Token p50/p95/p99 latencies behaving across interactive buckets (0.01s to 10.0s)?"
+inference_itl_seconds,histogram,seconds,"model",<= 4,"request_id,token_text,user_id","Is token-by-token decode pacing (Inter-Token Latency) degrading under concurrent load?"
+inference_output_tokens_total,counter,tokens,"model,outcome",<= 16,"request_id,prompt,output_text","What is the steady-state token generation throughput (tokens/sec) for completed vs. cancelled streams?"
+inference_gpu_memory_bytes,gauge,bytes,"device,memory_type",<= 8,"request_id,pid,container_id","How close is allocated/reserved GPU VRAM (or documented CPU fallback RSS) to the hardware ceiling?"
