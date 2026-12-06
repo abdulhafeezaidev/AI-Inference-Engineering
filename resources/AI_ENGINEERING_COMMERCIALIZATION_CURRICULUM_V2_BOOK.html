@@ -1,0 +1,2077 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Engineering Commercialization Curriculum V2 (Starting Day 61)</title><style>
+@page {
+    size: A4 portrait;
+    margin: 14mm 12mm 16mm 12mm;
+    @bottom-center { content: "Page " counter(page) " of " counter(pages); color: #64748b; font: 8.5pt Arial, sans-serif; }
+}
+:root {
+    --ink: #0f172a; --muted: #475569; --navy: #0f294a; --blue: #1d4ed8;
+    --cyan: #0891b2; --teal: #0f766e; --gold: #d97706; --rose: #be123c;
+    --paper: #f8fafc; --card: #ffffff; --line: #cbd5e1;
+}
+[data-theme="dark"] {
+    --ink: #e2e8f0; --muted: #94a3b8; --navy: #38bdf8; --blue: #60a5fa;
+    --cyan: #22d3ee; --teal: #2dd4bf; --gold: #fbbf24; --rose: #fb7185;
+    --paper: #0b1120; --card: #111827; --line: #334155;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10.4pt; line-height: 1.52;
+}
+.book { max-width: 1240px; margin: auto; background: var(--card); min-height: 100vh; }
+
+/* Cover */
+.cover {
+    min-height: 680px; padding: 68px 64px; color: #ffffff;
+    background: linear-gradient(135deg, #0b1f3a 0%, #0f4c5c 52%, #047857 100%);
+    position: relative; overflow: hidden;
+}
+.cover:after {
+    content: ""; position: absolute; width: 420px; height: 420px; right: -110px; bottom: -160px;
+    border: 2px solid rgba(255,255,255,.22); border-radius: 50%;
+    box-shadow: 0 0 0 32px rgba(255,255,255,.06), 0 0 0 64px rgba(255,255,255,.04);
+}
+.cover .kicker {
+    text-transform: uppercase; letter-spacing: .16em;
+    font: 700 9.5pt Arial, sans-serif; color: #a7f3d0;
+}
+.cover h1 {
+    max-width: 780px; margin: 56px 0 18px; color: #ffffff; border: 0; padding: 0;
+    font: 700 36pt Georgia, serif; line-height: 1.08;
+}
+.cover p { max-width: 660px; font-size: 13.5pt; color: #d1fae5; line-height: 1.48; }
+.cover .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.cover .cover-pill {
+    padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.28); font: 700 9pt Arial, sans-serif; color: #ffffff;
+}
+.cover .meta {
+    position: absolute; left: 64px; bottom: 54px;
+    font: 10.5pt Arial, sans-serif; color: #ecfdf5; line-height: 1.6;
+}
+
+/* Toolbar */
+.toolbar {
+    position: sticky; top: 0; z-index: 10; display: flex; gap: 10px; align-items: center;
+    flex-wrap: wrap; padding: 11px 18px; background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--line); font: 9.5pt Arial, sans-serif; backdrop-filter: blur(10px);
+}
+[data-theme="dark"] .toolbar { background: rgba(15,23,42,.96); }
+.search-wrapper {
+    display: flex; align-items: center; background: var(--card); border: 1px solid var(--line);
+    border-radius: 7px; padding: 2px 6px; flex: 1; min-width: 200px; max-width: 420px;
+}
+.search-wrapper input { border: 0; outline: 0; flex: 1; padding: 6px 8px; background: transparent; color: var(--ink); font-size: 9.5pt; }
+.search-count { font-size: 8.5pt; color: var(--muted); padding: 0 6px; font-weight: 700; white-space: nowrap; }
+.search-nav-btn { background: transparent !important; color: var(--navy) !important; border: 0 !important; padding: 4px 6px !important; cursor: pointer; font-size: 9pt; }
+.toolbar button { border: 0; border-radius: 6px; padding: 8px 11px; background: var(--navy); color: #fff; cursor: pointer; font: 700 9pt Arial, sans-serif; }
+[data-theme="dark"] .toolbar button { color: #0b1120; }
+.toolbar-select, .toolbar-toggle { border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; background: var(--card); color: var(--ink); font: inherit; }
+.progress-area { min-width: 170px; flex: 0 1 220px; }
+.progress-label { display: block; margin-bottom: 3px; color: var(--ink); font-weight: 700; font-size: 8.5pt; }
+.progress-track { height: 7px; overflow: hidden; border-radius: 999px; background: #cbd5e1; }
+.progress-fill { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #059669, #0891b2, #2563eb); transition: width .2s ease; }
+
+/* Layout */
+.content { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 30px; padding: 28px 30px 64px; }
+.toc {
+    position: sticky; top: 58px; align-self: start; max-height: calc(100vh - 78px); overflow: auto;
+    padding: 15px 16px; background: #f1f5f9; border-left: 4px solid var(--teal);
+    font: 8.8pt Arial, sans-serif; line-height: 1.4;
+}
+[data-theme="dark"] .toc { background: #1e293b; }
+.toc .toctitle { font-weight: 700; font-size: 10pt; color: var(--navy); margin-bottom: 8px; display: block; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc ul ul { padding-left: 12px; margin-top: 2px; }
+.toc a { display: block; padding: 3px 0; color: var(--navy); text-decoration: none; }
+.toc a:hover { color: var(--blue); }
+main { min-width: 0; }
+
+/* Typography */
+h1 { color: var(--navy); font-size: 24pt; line-height: 1.15; border-bottom: 3px solid var(--teal); padding-bottom: 8px; margin-top: 0; }
+h2 {
+    margin: 34px 0 14px; padding: 10px 14px; color: var(--navy);
+    background: #e0f2fe; border-left: 6px solid var(--blue);
+    font-size: 16.5pt; line-height: 1.2; page-break-before: always; break-after: avoid;
+}
+h2:first-of-type { page-break-before: auto; }
+[data-theme="dark"] h2 { background: #172554; }
+h3 {
+    margin: 24px 0 10px; color: #075985; font-size: 13.5pt;
+    border-bottom: 1px solid #bae6fd; padding-bottom: 4px; break-after: avoid;
+}
+h4 { margin: 18px 0 8px; color: var(--teal); font-size: 11.8pt; break-after: avoid; }
+[data-theme="dark"] h3, [data-theme="dark"] h4, [data-theme="dark"] strong { color: #bae6fd; }
+p, ul, ol { max-width: 86ch; }
+strong { color: #0f3b63; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+
+/* Day Cards */
+.day-card {
+    margin: 16px 0 20px; padding: 14px 18px;
+    border: 1px solid #cbd5e1; border-left: 5px solid var(--teal);
+    border-radius: 6px; background: #fbfdff;
+    page-break-inside: avoid; break-inside: avoid;
+}
+[data-theme="dark"] .day-card { background: #162032; border-color: #334155; }
+.day-card h4 { margin-top: 0; color: var(--navy); font-size: 12pt; }
+.day-card ul { margin: 8px 0 2px; padding-left: 20px; }
+
+/* Priority Badges */
+.badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font: 700 7.8pt Arial, sans-serif; letter-spacing: .02em; vertical-align: middle; margin-left: 4px;
+}
+.badge-p0 { background: #dc2626; color: #ffffff; }
+.badge-p1 { background: #0284c7; color: #ffffff; }
+.badge-p2 { background: #0f766e; color: #ffffff; }
+.badge-p3 { background: #475569; color: #ffffff; }
+
+/* Callouts & Quotes */
+blockquote {
+    margin: 14px 0; padding: 11px 16px; border-left: 5px solid var(--gold);
+    background: #fffbeb; border-radius: 0 6px 6px 0; page-break-inside: avoid;
+}
+[data-theme="dark"] blockquote { background: #2b2111; }
+.callout {
+    margin: 14px 0; padding: 11px 15px; border-left: 5px solid;
+    border-radius: 0 7px 7px 0; font-size: 9.6pt;
+}
+.callout-title { font: 700 8.5pt Arial, sans-serif; letter-spacing: .06em; margin-bottom: 4px; }
+.callout-note { background: #ecfeff; border-color: #0891b2; }
+.callout-tip { background: #ecfdf5; border-color: #059669; }
+.callout-warning { background: #fffbeb; border-color: #d97706; }
+.callout-important { background: #eef2ff; border-color: #4f46e5; }
+[data-theme="dark"] .callout { background: #1e293b; }
+
+/* Tables */
+.table-wrap { width: 100%; overflow-x: auto; margin: 14px 0 20px; }
+table {
+    border-collapse: collapse; width: 100%; font-size: 8.6pt; line-height: 1.38;
+    font-family: Arial, Helvetica, sans-serif; table-layout: auto;
+    word-wrap: break-word; overflow-wrap: anywhere;
+}
+table.med-table { font-size: 7.9pt; }
+table.wide-table { font-size: 6.9pt; line-height: 1.3; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; break-inside: avoid; }
+th { background: #0f294a; color: #ffffff; text-align: left; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: 6px 7px; vertical-align: top; }
+table.wide-table th, table.wide-table td { padding: 4px 4px; }
+tr:nth-child(even) td { background: #f8fafc; }
+[data-theme="dark"] td { background: #1e293b; border-color: #475569; }
+[data-theme="dark"] tr:nth-child(even) td { background: #151e2e; }
+
+/* Code */
+pre {
+    overflow: auto; padding: 12px 14px; background: #0f172a; color: #e2e8f0;
+    border-radius: 6px; font: 8.4pt Consolas, "Courier New", monospace;
+    line-height: 1.4; page-break-inside: avoid;
+}
+code { color: #0f766e; font: .9em Consolas, "Courier New", monospace; }
+[data-theme="dark"] code { color: #5eead4; }
+pre code { color: inherit; }
+
+/* Checkboxes & Search */
+.task-row { cursor: pointer; }
+.task { width: 14px; height: 14px; accent-color: var(--teal); margin: 0 6px 0 0; vertical-align: -2px; }
+mark.search-match { background: #fef08a !important; color: #0f172a !important; padding: 1px 2px; border-radius: 2px; }
+mark.search-match.active { background: #f97316 !important; color: #fff !important; font-weight: 700; }
+
+/* Print / PDF */
+@media print {
+    body { background: #ffffff; font-size: 9.4pt; line-height: 1.44; }
+    .book { max-width: none; }
+    .toolbar, .toc, main > h1:first-child, main > .doc-subtitle { display: none !important; }
+    .content { display: block; padding: 0; }
+    .cover { min-height: 256mm; padding: 52px 46px; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cover .meta { left: 46px; bottom: 44px; }
+    h2 { page-break-before: always; break-after: avoid; page-break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2:first-of-type { page-break-before: auto; }
+    h3, h4 { break-after: avoid; page-break-after: avoid; }
+    .day-card { page-break-inside: avoid; break-inside: avoid; }
+    .day-card, .callout, blockquote, th, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .table-wrap { overflow: visible; }
+    pre { white-space: pre-wrap; word-break: break-word; font-size: 7.8pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: inherit; text-decoration: none; }
+}
+@media (max-width: 820px) {
+    .content { display: block; padding: 16px; }
+    .toc { position: relative; top: auto; max-height: 260px; margin-bottom: 18px; }
+    .cover { min-height: 520px; padding: 38px 24px; }
+    .cover h1 { margin-top: 40px; font-size: 26pt; }
+    .cover .meta { left: 24px; bottom: 28px; }
+}
+</style></head><body><div class="book">
+<section class="cover">
+    <div class="kicker">Commercial Execution Edition &bull; Revised Curriculum V2 (Starting Day 61)</div>
+    <h1>AI Engineering Commercialization</h1>
+    <p>First Legitimate Dollar by January 1, 2027 &mdash; Then Compound Directly Into Production AI Infrastructure &amp; AI Inference Engineering.</p>
+    <div class="pill-row">
+        <span class="cover-pill">70% Immediate Commercial Skills</span>
+        <span class="cover-pill">20% Portfolio &amp; Client Acquisition</span>
+        <span class="cover-pill">10% Inference Foundations</span>
+        <span class="cover-pill">Days 61&ndash;175 + Track 2</span>
+    </div>
+    <div class="meta">
+        Preserves Completed Days 1&ndash;60 | Starts Day 61 (Mon, Dec 7, 2026)<br>
+        Primary Service: Private LLM &amp; Resilient AI Gateway Deployment | Backup: Serverless Cloud GPUs (Modal &amp; RunPod)<br>
+        Includes Complete December 7&ndash;31 First-Dollar Sprint, Q1 2027 Roadmap &amp; Dual Progress Tracker
+    </div>
+</section>
+
+<div class="toolbar">
+    <div class="search-wrapper">
+        <input id="search-input" aria-label="Search V2 curriculum" placeholder="Search (e.g. Day 61, LiteLLM, Loom, Upwork, NayaPay)...">
+        <span id="search-count" class="search-count"></span>
+        <button id="search-prev" class="search-nav-btn" title="Previous match" disabled>&#9650;</button>
+        <button id="search-next" class="search-nav-btn" title="Next match" disabled>&#9660;</button>
+        <button id="search-clear" class="search-nav-btn" title="Clear">&#10005;</button>
+    </div>
+    <select id="section-jump" class="toolbar-select" aria-label="Jump to section">
+        <option value="">Jump to Section...</option>
+        <option value="First-60-Days Audit">1. First-60-Days Audit</option>
+        <option value="Commercial Opportunity Ranking">2. Opportunity Ranking</option>
+        <option value="Primary & Backup Service">3. Service Selection</option>
+        <option value="First-Dollar Execution Strategy">4. First-Dollar Strategy &amp; PK Rails</option>
+        <option value="Portfolio Project Specification">5. Portfolio Project Spec</option>
+        <option value="Phase 1: Skill Acquisition">6A. Phase 1 (Dec 7-12)</option>
+        <option value="Phase 2: Build Something">6B. Phase 2 (Dec 13-19)</option>
+        <option value="Phase 3: Productize">6C. Phase 3 (Dec 20-25)</option>
+        <option value="Phase 4: Client Acquisition">6D. Phase 4 (Dec 26-31)</option>
+        <option value="January–March 2027 Roadmap">7. Jan-Mar 2027 Roadmap</option>
+        <option value="Long-Term Transition">8. Long-Term AI Inference Path</option>
+        <option value="Dual Progress Tracking">9. Scorecards &amp; Change Log</option>
+        <option value="Appendix: First-Dollar">10. Interactive Progress Tracker</option>
+    </select>
+    <button id="theme-toggle" class="toolbar-toggle" type="button">Dark</button>
+    <button onclick="window.print()">Print / PDF</button>
+    <button onclick="resetProgress()">Reset Checks</button>
+    <div class="progress-area" aria-live="polite">
+        <span class="progress-label">0% Complete</span>
+        <span class="progress-track"><span class="progress-fill"></span></span>
+    </div>
+</div>
+<div class="content"><nav class="toc" aria-label="Table of contents"><span class="toctitle">Contents</span><ul>
+<li><a href="#executive-summary-priority-shift"><strong>Executive Summary &amp; Priority Shift</strong></a>
+<li><a href="#1-deliverable-1-first-60-days-audit"><strong>1. Deliverable 1: First-60-Days Audit</strong></a>
+<ul>
+<li><a href="#1-1-what-you-already-know-preserve-reuse-immediately">1.1 What You Already Know (Preserve &amp; Reuse Immediately)</a></li>
+<li><a href="#1-2-what-remains-weak-or-missing-for-earning-by-january-1-2027">1.2 What Remains Weak or Missing for Earning by January 1, 2027</a></li>
+<li><a href="#1-3-programming-methodology-change-from-day-61-onward">1.3 Programming Methodology Change (From Day 61 Onward)</a></li>
+</ul></li>
+<li><a href="#2-deliverable-2-commercial-opportunity-ranking"><strong>2. Deliverable 2: Commercial Opportunity Ranking</strong></a>
+<ul>
+<li><a href="#2-1-candidate-service-evaluation-matrix">2.1 Candidate Service Evaluation Matrix</a></li>
+</ul></li>
+<li><a href="#3-deliverable-3-primary-backup-service-selection"><strong>3. Deliverable 3: Primary &amp; Backup Service Selection</strong></a>
+<ul>
+<li><a href="#3-1-primary-service-execute-dec-7-31-2026">3.1 Primary Service (Execute Dec 7–31, 2026)</a></li>
+<li><a href="#3-2-backup-service-prime-dec-25-launch-full-force-jan-1-14-2027">3.2 Backup Service (Prime Dec 25, Launch Full Force Jan 1–14, 2027)</a></li>
+<li><a href="#3-3-explicit-anti-scope-filter-what-you-must-decline">3.3 Explicit Anti-Scope Filter (What You MUST Decline)</a></li>
+</ul></li>
+<li><a href="#4-deliverable-5-first-dollar-execution-strategy-honest-deadline-assessment"><strong>4. Deliverable 5: First-Dollar Execution Strategy &amp; Honest Deadline Assessment</strong></a>
+<ul>
+<li><a href="#4-1-honest-reality-check-on-the-january-1-2027-deadline">4.1 Honest Reality Check on the January 1, 2027 Deadline</a></li>
+<li><a href="#4-2-the-8-stage-first-dollar-funnel-never-confuse-activity-with-earnings">4.2 The 8-Stage First-Dollar Funnel (Never Confuse Activity with Earnings)</a></li>
+<li><a href="#4-3-pakistan-payment-card-tax-reality-verified-late-2026-rules">4.3 Pakistan Payment, Card &amp; Tax Reality (Verified Late-2026 Rules)</a></li>
+<li><a href="#4-4-ethical-non-spam-client-acquisition-channels-ranked-for-dec-26-31">4.4 Ethical, Non-Spam Client Acquisition Channels (Ranked for Dec 26–31)</a></li>
+<li><a href="#4-5-honest-proposal-outreach-structure-zero-fake-experience">4.5 Honest Proposal &amp; Outreach Structure (Zero Fake Experience)</a></li>
+</ul></li>
+<li><a href="#5-deliverable-7-portfolio-project-specification"><strong>5. Deliverable 7: Portfolio Project Specification</strong></a>
+<ul>
+<li><a href="#5-1-primary-portfolio-project-private-llm-gateway-kit">5.1 Primary Portfolio Project: private-llm-gateway-kit</a></li>
+<li><a href="#5-2-optional-supporting-micro-project-day-79-only-if-primary-is-100-published">5.2 Optional Supporting Micro-Project (Day 79 — Only If Primary Is 100% Published)</a></li>
+</ul></li>
+<li><a href="#6-deliverable-4-december-7-31-first-dollar-sprint-days-61-85"><strong>6. Deliverable 4: December 7–31 First-Dollar Sprint (Days 61–85)</strong></a>
+<ul>
+<li><a href="#sprint-overview-map">Sprint Overview Map</a></li>
+<li><a href="#phase-1-skill-acquisition-december-7-12-2026-days-61-66">Phase 1: Skill Acquisition (December 7–12, 2026 — Days 61–66)</a></li>
+<li><a href="#phase-2-build-something-demonstrable-december-13-19-2026-days-67-73">Phase 2: Build Something Demonstrable (December 13–19, 2026 — Days 67–73)</a></li>
+<li><a href="#phase-3-productize-the-skill-december-20-25-2026-days-74-79">Phase 3: Productize the Skill (December 20–25, 2026 — Days 74–79)</a></li>
+<li><a href="#phase-4-client-acquisition-paid-delivery-december-26-31-2026-days-80-85">Phase 4: Client Acquisition &amp; Paid Delivery (December 26–31, 2026 — Days 80–85)</a></li>
+</ul></li>
+<li><a href="#7-deliverables-6-8-revised-curriculum-continuation-january-march-2027-roadmap-days-86-175"><strong>7. Deliverables 6 &amp; 8: Revised Curriculum Continuation &amp; January–March 2027 Roadmap (Days 86–175)</strong></a>
+<ul>
+<li><a href="#priority-balance-shift-across-q1-2027">Priority Balance Shift Across Q1 2027</a></li>
+<li><a href="#month-1-january-2027-serverless-gpu-expansion-consistent-paid-delivery-days-86-116">Month 1: January 2027 — Serverless GPU Expansion &amp; Consistent Paid Delivery (Days 86–116)</a></li>
+<li><a href="#month-2-february-2027-empirical-benchmarking-sglang-path-b-authority-days-117-144">Month 2: February 2027 — Empirical Benchmarking, SGLang &amp; Path B Authority (Days 117–144)</a></li>
+<li><a href="#month-3-march-2027-quantization-eval-ci-gate-rate-raise-summer-internship-pipeline-days-145-175">Month 3: March 2027 — Quantization Eval CI Gate, Rate Raise &amp; Summer Internship Pipeline (Days 145–175)</a></li>
+</ul></li>
+<li><a href="#8-long-term-transition-roadmap-from-commercial-builder-to-ai-inference-engineer-q2-2027-2029"><strong>8. Long-Term Transition Roadmap: From Commercial Builder to AI Inference Engineer (Q2 2027 – 2029)</strong></a>
+<li><a href="#9-deliverable-9-dual-progress-tracking-framework-curriculum-change-log"><strong>9. Deliverable 9: Dual Progress Tracking Framework &amp; Curriculum Change Log</strong></a>
+<ul>
+<li><a href="#9-1-dual-scorecard-summary">9.1 Dual Scorecard Summary</a></li>
+<li><a href="#9-2-original-curriculum-v1-commercialization-curriculum-v2-change-log">9.2 Original Curriculum (V1) → Commercialization Curriculum (V2) Change Log</a></li>
+<li><a href="#10-appendix-first-dollar-commercialization-progress-tracker">10. Appendix: First-Dollar Commercialization Progress Tracker</a></li>
+<li><a href="#1-the-8-stage-first-dollar-funnel-live-status">1. The 8-Stage First-Dollar Funnel (Live Status)</a></li>
+<li><a href="#2-track-a-technical-readiness-scorecard-0-100-points">2. Track A: Technical Readiness Scorecard (0–100 Points)</a></li>
+<li><a href="#3-track-b-commercial-readiness-scorecard-0-100-points">3. Track B: Commercial Readiness Scorecard (0–100 Points)</a></li>
+<li><a href="#4-budget-spend-guardrail-tracker-dec-2026-jan-2027">4. Budget &amp; Spend Guardrail Tracker (Dec 2026 – Jan 2027)</a></li>
+<li><a href="#5-daily-execution-checklist-december-7-31-sprint-days-61-85">5. Daily Execution Checklist: December 7–31 Sprint (Days 61–85)</a></li>
+<li><a href="#6-outreach-conversion-log-weekly-rollup">6. Outreach &amp; Conversion Log (Weekly Rollup)</a></li>
+<li><a href="#7-q1-2027-expansion-milestones-jan-mar-2027">7. Q1 2027 Expansion Milestones (Jan–Mar 2027)</a></li>
+</ul></li>
+</ul></nav><main><h1 id="ai-engineering-commercialization-curriculum-v2-starting-day-61">AI Engineering Commercialization Curriculum (V2 — Starting Day 61)</h1>
+<p class="doc-subtitle">First Dollar by January 1, 2027 → Long-Term AI Inference Engineering Transition</p>
+<aside class="callout callout-important"><strong>IMPORTANT</strong><br><strong>Document Management &amp; Preservation Notice:</strong></p>
+<ul>
+<li>Your original curriculum (<code>AI_INFERENCE_ENGINEERING_CURRICULUM.md</code>), its HTML/PDF books, your <code>PYTHON_MASTERY_CURRICULUM.md</code>, and your Gemini Deep Research report (<code>AI Inference Commercial Market Analysis.docx</code>) have been <strong>preserved completely untouched</strong>.</li>
+<li>This separate revised document begins cleanly at <strong>Day 61 (Monday, December 7, 2026)</strong> and integrates your completed 60 days directly into immediate commercial execution.</li>
+<li><strong>Google Drive Sync Note:</strong> This file was generated locally in <code>D:\AI Inference Engineering\Resources\AI_ENGINEERING_COMMERCIALIZATION_CURRICULUM_V2.md</code>. Direct Google Drive upload was not performed automatically; upload this file and <code>FIRST_DOLLAR_PROGRESS_TRACKER.md</code> to your Google Drive folder when ready.</li>
+<li>Your Gemini AI Concept Mentor skill has <strong>not</strong> been modified.</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="executive-summary-priority-shift">Executive Summary &amp; Priority Shift</h2>
+<p>For the past 60 days, your curriculum trained you like a future senior AI Inference Engineer—covering transformer internals, KV-cache math, roofline analysis, Nsight Systems traces, async FastAPI lifecycles, and Prometheus instrumentation. However, the December 2026 market audit of 38 active infrastructure job postings and 22 live freelance listings proves a stark market reality: <strong>pure &quot;AI Inference Engineer&quot; roles require 3–12+ years of systems, C++/CUDA, and Kubernetes experience, whereas active freelance spending concentrates one layer higher in production deployment plumbing.</strong></p>
+<p>Starting <strong>Day 61 (December 7, 2026)</strong>, we reverse your learning priority without discarding a single useful day from your first 60 days:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Allocation</th>
+<th>Focus Area</th>
+<th>Concrete Purpose (Dec 7–31, 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>70%</strong></td>
+<td><strong>Immediate Commercial Skills (P0)</strong></td>
+<td>Master the exact production plumbing clients pay for right now: Docker Compose private LLMs (Ollama/vLLM), LiteLLM fallback routing + Redis caching + spend caps, self-hosted Langfuse tracing, Nginx TLS/Bearer auth, and project-driven systems Python debugging.</td>
+</tr>
+<tr>
+<td><strong>20%</strong></td>
+<td><strong>Portfolio, Productization &amp; Client Acquisition (P0/P1)</strong></td>
+<td>Ship one client-grade GitHub deployment kit with a 2.5-minute Loom demo, publish clear service offers on Contra/Upwork, run ethical direct technical outreach, and execute a fast-clearing paid micro-project.</td>
+</tr>
+<tr>
+<td><strong>10%</strong></td>
+<td><strong>Long-Term Engineering Foundations (P2)</strong></td>
+<td>Preserve and reinforce core inference engineering literacy (vLLM single-GPU flags, KV-cache/VRAM sizing, Prometheus metrics continuity) so every paid gig compounds toward AI Inference Engineering.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Priority Taxonomy Used Throughout This Curriculum:</strong></p>
+<ul>
+<li><strong><span class="badge badge-p0">P0 — Monetization-Critical</span></strong>: Required to package, pitch, deliver, and get paid for your primary service in December 2026 – January 2027.</li>
+<li><strong><span class="badge badge-p1">P1 — Portfolio-Critical</span></strong>: Required to build, test, document, and credibly demonstrate working proof to skeptical buyers.</li>
+<li><strong><span class="badge badge-p2">P2 — Career-Critical</span></strong>: Production MLOps/infrastructure foundations (benchmarking, SGLang, quantization eval CI, Kubernetes basics) scheduled for January–August 2027.</li>
+<li><strong><span class="badge badge-p3">P3 — Advanced Specialization</span></strong>: C/C++, CUDA/Triton kernels, TensorRT-LLM deep tuning, multi-GPU distributed inference, and NVIDIA Dynamo—preserved and deferred cleanly to late 2027–2029.</li>
+</ul>
+<hr />
+<h2 id="1-deliverable-1-first-60-days-audit">1. Deliverable 1: First-60-Days Audit</h2>
+<p>An audit of <code>AI_INFERENCE_ENGINEERING_CURRICULUM.md</code> (Days 1–60), <code>attention_reference.py</code>, and <code>PYTHON_MASTERY_CURRICULUM.md</code> shows you are <strong>far closer to paid delivery than a typical beginner</strong>, provided you close five specific commercialization gaps.</p>
+<h3 id="1-1-what-you-already-know-preserve-reuse-immediately">1.1 What You Already Know (Preserve &amp; Reuse Immediately)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Completed Window</th>
+<th>Verified Capabilities Built (Days 1–60)</th>
+<th>Direct Commercial Value Today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Weeks 1–2 (Days 1–14)</strong></td>
+<td>Python virtualenvs/<code>pyproject.toml</code>, <code>asyncio</code> tasks/cancellation/timeouts, streaming async HTTP clients, Linux shell (<code>/proc</code>, <code>ps</code>, <code>top</code>, sockets, signals), Dockerfiles, NVIDIA Container Toolkit (<code>nvidia-ctk</code>), container troubleshooting.</td>
+<td><strong>Very High.</strong> Directly underpins 90% of Dockerized AI deployment and container debugging gigs.</td>
+</tr>
+<tr>
+<td><strong>Weeks 3–4 (Days 15–28)</strong></td>
+<td>PyTorch tensor shapes/dtypes, Q/K/V scaled dot-product attention &amp; causal masking (<code>attention_reference.py</code>), logits/sampling, prefill vs. decode mechanics, KV-cache memory formula &amp; capacity calculator.</td>
+<td><strong>Differentiator.</strong> Lets you accurately size GPU VRAM and explain <em>why</em> a client's 32B model OOMs—separating you from no-code wrappers.</td>
+</tr>
+<tr>
+<td><strong>Weeks 5–6 (Days 29–42)</strong></td>
+<td>Single-GPU vLLM OpenAI-compatible server, streaming compatibility, Triton/SGLang conceptual awareness, TTFT/ITL/p50/p95/p99 benchmarking harness, concurrency sweeps, reproducible run manifests.</td>
+<td><strong>High.</strong> Enables credible vLLM deployment now and high-margin latency/cost audits in Feb 2027.</td>
+</tr>
+<tr>
+<td><strong>Week 7 (Days 43–49)</strong></td>
+<td>Weight + KV memory accounting, arithmetic intensity &amp; roofline hypotheses, introductory Nsight Systems CLI traces, bounded tuning experiments.</td>
+<td><strong>Preserve (P2/P3).</strong> Do not spend December on Nsight traces; retain the memory budgeting intuition for hardware sizing.</td>
+</tr>
+<tr>
+<td><strong>Weeks 8–9 partial (Days 50–60)</strong></td>
+<td>Production-style async <strong>FastAPI</strong> skeleton (<code>/healthz</code>, <code>/readyz</code>, <code>/generate</code>), SSE token streaming + client cancellation, deadlines/timeouts, bounded admission (<code>429</code>/<code>503</code>), graceful draining, structured JSON logs, Prometheus <code>/metrics</code> counters/gauges/TTFT+ITL histograms, and <code>docker-compose.monitoring.yml</code> scraping.</td>
+<td><strong>Core Commercial Asset.</strong> You already built the hardest backend half of a paid AI Inference API wrapper.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-2-what-remains-weak-or-missing-for-earning-by-january-1-2027">1.2 What Remains Weak or Missing for Earning by January 1, 2027</h3>
+<ol>
+<li><strong>Missing the 2026 Commercial Middleware Stack:</strong> Days 1–60 never covered <strong>Ollama + Open WebUI</strong> (the #1 entry SMB private-LLM request), <strong>LiteLLM Proxy</strong> (multi-provider failover, Redis prompt caching, hard daily spend caps), <strong>self-hosted Langfuse</strong> (LLM tracing &amp; token FinOps—note: avoid Helicone, which entered maintenance mode after Mintlify acquired it in March 2026), or <strong>Nginx reverse-proxy TLS/Bearer authentication</strong>.</li>
+<li><strong>Lab Code vs. Turnkey Client Product:</strong> Your Days 50–60 FastAPI + Prometheus work exists as study exercises (<code>service/</code>, <code>artifacts/dayXX/</code>), not a hardened, single-command (<code>docker compose up</code>) repository with <code>.env.example</code>, pinned image tags, non-root hygiene, smoke tests, and a 2.5-minute Loom demo that a non-infrastructure founder understands in 60 seconds.</li>
+<li><strong>Zero Production Cloud GPU Ops Outside Notebooks:</strong> Using Google Colab Pro builds model literacy, but paying clients deploy on Linux VPS instances, RunPod Serverless, Modal, and Vast.ai over SSH/Docker/SDKs—not Colab notebooks.</li>
+<li><strong>Standalone Python Course Fatigue:</strong> <code>PYTHON_MASTERY_CURRICULUM.md</code> (224 days, 9 books, &quot;build before you import&quot;, <code>mypy --strict</code>, CPython bytecode internals) created heavy academic drag disconnected from shipping real services.</li>
+<li><strong>Zero Commercial &amp; Payment Infrastructure:</strong> No productized service offer, no scope boundaries/SOW, no Contra/Upwork profiles, no outreach system, and unverified Pakistan international payment rails.</li>
+</ol>
+<h3 id="1-3-programming-methodology-change-from-day-61-onward">1.3 Programming Methodology Change (From Day 61 Onward)</h3>
+<p><strong>Retire <code>PYTHON_MASTERY_CURRICULUM.md</code> immediately during the commercialization phase.</strong> Replace it with <strong>Just-in-Time Systems Python</strong>:</p>
+<ul>
+<li><strong>Learn Python strictly while solving live delivery problems:</strong> writing async FastAPI middleware (<code>httpx.AsyncClient</code>, SSE streaming, Pydantic schemas), configuring LiteLLM/Langfuse SDK callbacks, automating Modal/RunPod/Vast.ai deployments, writing <code>pytest</code> smoke tests, parsing benchmark JSONs, and diagnosing container stack traces/OOMs.</li>
+<li><strong>Accountability Rule with AI Coding Assistants:</strong> Use AI assistants (Copilot Student, Claude, Gemini) to accelerate FastAPI boilerplate, Docker Compose YAML, Pydantic models, and <code>pytest</code> scaffolding—exactly as 73% of developers do in Stack Overflow's 2026 survey. <strong>Never deliver code you cannot trace, debug, secure, and explain line-by-line.</strong> You must independently own: (1) container crash &amp; OOM triage, (2) auth/secret security audits (no open port <code>8000</code> or leaked API keys), (3) fallback/retry loop bounds (so bugs never burn a client's API budget), and (4) latency/cost math verification.</li>
+<li><strong>C/C++ Status:</strong> Deferred to Q4 2027–2028 (P3). Zero C/C++ is required to earn your first dollar or win Junior MLOps / Model Deployment roles.</li>
+</ul>
+<hr />
+<h2 id="2-deliverable-2-commercial-opportunity-ranking">2. Deliverable 2: Commercial Opportunity Ranking</h2>
+<p>Based on the audited late-2026 market dataset (22 active freelance listings across Upwork, Freelancer.com, Contra, and Reddit; 11 verified talent profiles; 38 infrastructure job postings) and your exact 60-day baseline, here are <strong>8 candidate services</strong> evaluated across all 9 required commercial criteria.</p>
+<h3 id="2-1-candidate-service-evaluation-matrix">2.1 Candidate Service Evaluation Matrix</h3>
+<div class="table-wrap"><table class="wide-table">
+<thead>
+<tr>
+<th>Rank</th>
+<th>Candidate Service</th>
+<th>1. Client Demand (Late 2026)</th>
+<th>2. Required Technical Skills</th>
+<th>3. Time to Deliverable-Ready (From Day 60)</th>
+<th>4. Client Acquisition Difficulty</th>
+<th>5. Competition</th>
+<th>6. Typical Project Scope</th>
+<th>7. Publicly Available Pricing Evidence</th>
+<th>8. Independent Delivery (Weak Laptop + Colab/Micro-Cloud)?</th>
+<th>9. Long-Term AI Inference Career Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 (PRIMARY)</strong></td>
+<td><strong>Dockerized Self-Hosted LLM &amp; Resilient AI Gateway Setup</strong> <em>(Ollama/vLLM + FastAPI + LiteLLM + Langfuse + Nginx Auth)</em> + <strong>48-Hr Deployment Fix Wedge</strong></td>
+<td><strong>Very High.</strong> Active weekly Upwork/Freelancer demand from privacy-sensitive SMBs, agencies, and startups replacing fragile notebooks or single-API setups.</td>
+<td>Linux, Docker Compose, Async FastAPI (already built!), Ollama, single-GPU vLLM, LiteLLM, Redis, Langfuse, Nginx auth.</td>
+<td><strong>6 Days (Dec 7–12).</strong> Reuses ~80% of Days 1–60 directly.</td>
+<td><strong>Moderate</strong> for full builds; <strong>Low–Moderate</strong> for $50–$200 urgent Docker/Ollama/FastAPI fixes.</td>
+<td><strong>Moderate–High</strong> on generic Ollama; <strong>Low–Moderate</strong> when differentiated by LiteLLM failover, spend caps, Langfuse, &amp; security hygiene.</td>
+<td><strong>Wedge:</strong> 1–3 days (fix broken stack). <strong>Core:</strong> 3–10 days (turnkey gateway + private LLM + docs).</td>
+<td>Verified $500 completed Upwork Ollama+n8n job; $1,500 advertised OpenClaw+Ollama budget; Faisalabad Contra FastAPI/LLM dev lists $50/hr; UAE Langfuse consultancy starts AED 15,000 (~$4,080); solo starter builds $250–$1,500 (micro-fixes $50–$200).</td>
+<td><strong>Yes — 100%.</strong> Runs locally via tiny Ollama model + free Groq/Gemini APIs; vLLM GPU path verified for ~$1 on Vast.ai or Colab Pro.</td>
+<td><strong>Very High.</strong> Directly builds Layer 1 &amp; Layer 2 of production inference serving, observability, and API reliability.</td>
+</tr>
+<tr>
+<td><strong>2 (BACKUP)</strong></td>
+<td><strong>Scale-to-Zero Serverless Cloud GPU API Deployment &amp; Ephemeral Batch Scripts</strong> <em>(Modal &amp; RunPod Serverless for vLLM / ComfyUI)</em></td>
+<td><strong>High &amp; Growing.</strong> Startups &amp; creative agencies bleeding $1K–$5K/mo on idle GPUs; active Upwork &amp; <code>r/comfyui</code> hiring threads.</td>
+<td>Dockerfiles, RunPod Serverless (<code>worker-comfyui</code>/vLLM), Modal Python SDK, Network Volumes, S3/R2, async webhooks, Vast.ai scripts.</td>
+<td><strong>2–3 Weeks</strong> <em>(requires NayaPay card verification, Modal $0.50 check, $10 RunPod deposit, &amp; ComfyUI node debugging)</em>.</td>
+<td><strong>Low–Moderate</strong> once live templates &amp; cold-start Loom demos exist.</td>
+<td><strong>Low–Moderate.</strong> CUDA/PyTorch/symlink friction filters out no-code sellers.</td>
+<td>2–10 days (package model/workflow, mount volume, eliminate idle burn, webhook API).</td>
+<td>$100 fixed quick ComfyUI tweak (Nov 29, 2026); Upwork ComfyUI specialist lists $50/hr; estimated $500–$3,000 for full serverless GPU endpoints.</td>
+<td><strong>Yes.</strong> Modal gives $30/mo recurring credits (with card verify + $30 hard cap); RunPod/Vast.ai need $5–$10 deposit (~PKR 2,870).</td>
+<td><strong>Very High.</strong> Teaches Docker slimming, GPU cold-start profiling, VRAM budgeting, and vLLM serverless serving.</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>AI Application &amp; Docker/Inference Troubleshooting Micro-Gigs</strong> <em>(Standalone positioning)</em></td>
+<td><strong>High (Reactive).</strong> Founders routinely get stuck on broken <code>docker-compose.yml</code>, CUDA OOMs, CORS/streaming bugs, and exposed ports.</td>
+<td>Linux logs, Docker debugging, FastAPI async/SSE, Ollama/vLLM flags, <code>nvidia-smi</code>.</td>
+<td><strong>3–5 Days</strong> (already practiced in Days 13, 50–60).</td>
+<td><strong>Low</strong> in Reddit/Discord/Upwork urgent posts, <strong>Hard</strong> to scale alone without a core productized build offer.</td>
+<td><strong>Moderate.</strong></td>
+<td>2–12 hours (diagnose, patch, test, document).</td>
+<td>$50–$250 fixed micro-projects or $20–$40/hr (e.g., Upwork DevOps Docker/FastAPI audit listing).</td>
+<td><strong>Yes.</strong></td>
+<td><strong>High.</strong> Sharpens real incident debugging—best used as the <strong>fast-cash wedge inside Rank 1</strong>, not a standalone identity.</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>AI API Integration &amp; Document/Data Processing Automation</strong> <em>(Python + Pydantic + LLM APIs)</em></td>
+<td><strong>Very High.</strong> Broad SMB demand for PDF/invoice/email extraction &amp; structured JSON pipelines.</td>
+<td>Python, FastAPI, Pydantic, OpenAI/Gemini/Groq APIs, webhooks, PDF/CSV parsing.</td>
+<td><strong>5–7 Days.</strong></td>
+<td><strong>Moderate–High</strong> due to extreme crowding.</td>
+<td><strong>Very High.</strong> Flooded with no-code n8n/Zapier/Make agencies &amp; cheap Fiverr gigs.</td>
+<td>2–7 days (ingestion script + validated JSON API + webhook).</td>
+<td>$150–$1,000 fixed (Fiverr/Upwork commoditized at $100–$500; $15–$40/hr offshore).</td>
+<td><strong>Yes ($0 compute via free APIs).</strong></td>
+<td><strong>Low–Moderate.</strong> Useful Python/Pydantic practice, but drifts away from AI Inference Engineering if done purely with closed APIs.</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td><strong>LLM Evaluation Harnesses &amp; Latency Benchmarking Audits</strong> <em>(GuideLLM / Inspect / DeepEval / CI Gates)</em></td>
+<td><strong>High.</strong> Companies switching from closed APIs to open-weight or quantized models need accuracy + p99 proof.</td>
+<td>Python, <code>pytest</code>, GuideLLM / <code>vllm bench serve</code>, LLM-as-judge, GitHub Actions CI, FinOps math.</td>
+<td><strong>4–6 Weeks</strong> to reach high-trust audit depth (already have Day 36–42 benchmark basics).</td>
+<td><strong>Moderate.</strong> Buyers expect published benchmark evidence before trusting an auditor.</td>
+<td><strong>Low–Moderate</strong> (combined accuracy + latency).</td>
+<td>1–4 weeks (golden eval set, concurrency sweep, quantization report, CI gate).</td>
+<td>Upwork $32/hr (Intermediate LLM eval, 6+ mos) up to $6,000 fixed (Dec 2, 2026: 60-record Inspect eval + 3-model baseline + LoRA + 2-page report).</td>
+<td><strong>Yes.</strong> Kaggle free 30 hrs/wk Dual T4 (32 GB) + ~$3–$5 Vast.ai sweep.</td>
+<td><strong>Very High.</strong> Directly matches Path B retainers and 2026 AI Inference hiring portfolio standards.</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td><strong>vLLM / SGLang Throughput, Quantization &amp; Cost Optimization Audits</strong></td>
+<td><strong>High</strong> (Series A–B startups &amp; SaaS teams exiting prototype).</td>
+<td>Deep vLLM &amp; SGLang flags, prefix caching, chunked prefill, FP8/AWQ tradeoffs, GuideLLM, FinOps break-even models.</td>
+<td><strong>2–4 Months</strong> (needs empirical GPU sweeps &amp; prior delivery reviews).</td>
+<td><strong>High</strong> as a zero-review beginner; <strong>Moderate</strong> after publishing Project 2 benchmarks.</td>
+<td><strong>Low.</strong></td>
+<td>1–3 weeks or ongoing retainer.</td>
+<td>$50–$120/hr (verified Top Rated Plus infra freelancers at $90/hr; ongoing applied LLM retainers).</td>
+<td><strong>Partial.</strong> Requires $10–$30/mo rented L4/4090/A100 testing budget.</td>
+<td><strong>Direct Core Skill.</strong> Primary Path B income engine starting Q2 2027.</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td><strong>Production MLOps &amp; Kubernetes GPU Serving</strong> <em>(KServe / Helm / Terraform)</em></td>
+<td><strong>High</strong> (Scale-ups &amp; enterprises).</td>
+<td>Kubernetes, Helm, KServe/KEDA, Terraform, ArgoCD, AWS/GCP IAM, Prometheus/Grafana.</td>
+<td><strong>6–12 Months.</strong></td>
+<td><strong>Very High</strong> without production cluster ownership.</td>
+<td><strong>Moderate.</strong></td>
+<td>1–6 months.</td>
+<td>$50–$120/hr (avoid underpriced $270 outliers); full-time Junior MLOps $82K US / PKR 60K–120K PK.</td>
+<td><strong>No</strong> (high downtime/cloud-bill liability for a solo beginner).</td>
+<td><strong>Direct Core Skill</strong> for full-time MLOps/AI Infra roles (scheduled Q2–Q3 2027).</td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td><strong>Custom CUDA / Triton Kernels &amp; TensorRT Edge Optimization</strong></td>
+<td><strong>Specialized / Niche.</strong></td>
+<td>C++17/20, CUDA, CUTLASS, Triton, TensorRT, Nsight Compute.</td>
+<td><strong>18–36+ Months.</strong></td>
+<td><strong>Extremely High</strong> (5–15+ yr gate).</td>
+<td><strong>Very Low.</strong></td>
+<td>Specialized contracts / buyouts.</td>
+<td>$100–$250+/hr or full-time $175K–$546K US.</td>
+<td><strong>No.</strong></td>
+<td><strong>Long-Term Destination (2028+ Track 2).</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-deliverable-3-primary-backup-service-selection">3. Deliverable 3: Primary &amp; Backup Service Selection</h2>
+<h3 id="3-1-primary-service-execute-dec-7-31-2026">3.1 Primary Service (Execute Dec 7–31, 2026)</h3>
+<p><strong>Service Name:</strong> <strong>Production Self-Hosted LLM &amp; Resilient AI Gateway Deployment</strong>
+<em>(Delivered with a fast-cash entry wedge: <strong>48-Hour Docker / Ollama / FastAPI AI Deployment Fix</strong>)</em></p>
+<p><strong>Why This Wins for Your December 7–31 Sprint:</strong></p>
+<ol>
+<li><strong>Fastest Realistic Path from Day 60:</strong> You <em>already</em> built async FastAPI SSE streaming, cancellation, bounded admission, structured JSON logs, Dockerfiles, single-GPU vLLM, and Prometheus <code>/metrics</code> in Days 1–60. You only need <strong>6 focused days (Dec 7–12)</strong> to add Ollama/Open WebUI, LiteLLM failover + Redis caching + daily spend caps, self-hosted Langfuse tracing, and Nginx Bearer/TLS auth.</li>
+<li><strong>Zero Hardware / Card Bottleneck on Day 1:</strong> Unlike RunPod/Modal serverless—which depends on NayaPay card verification and deposits before your first real run—you can build and test 95% of this stack <strong>locally on your laptop tomorrow morning</strong> using a small quantized Ollama model (<code>qwen2.5:1.5b</code> or <code>llama3.2:1b</code>) plus free Groq/Gemini API keys, then validate the drop-in GPU vLLM container for <strong>~$1 on Vast.ai</strong> or via <strong>Google Colab Pro</strong>.</li>
+<li><strong>High-Probability First-Dollar Entry Wedge:</strong> Pitching a cold buyer on a $1,500 full architecture on December 27 is tough with zero reviews. Pitching a <strong>$50–$200 fixed-scope 48-hour fix or starter deployment</strong> (fixing broken Docker Compose LLM stacks, wiring authenticated FastAPI streaming over Ollama/vLLM, adding LiteLLM fallback + spend caps so their app stops crashing or overspending) is low-risk for the buyer, fast to deliver, and settles quickly.</li>
+<li><strong>Compounds Directly into AI Inference Engineering:</strong> Every engagement deepens your real-world fluency in Linux container networking, async Python serving, vLLM/Ollama runtime tradeoffs, latency/cost observability, and failure diagnosis.</li>
+</ol>
+<h3 id="3-2-backup-service-prime-dec-25-launch-full-force-jan-1-14-2027">3.2 Backup Service (Prime Dec 25, Launch Full Force Jan 1–14, 2027)</h3>
+<p><strong>Service Name:</strong> <strong>Scale-to-Zero Serverless Cloud GPU API Deployment (Modal &amp; RunPod Serverless for vLLM &amp; ComfyUI)</strong></p>
+<p><strong>Why This Is Your Backup &amp; January Expansion:</strong></p>
+<ul>
+<li>Directly matches the Market Analysis report's #1 earning-to-competition ratio over a 4–6 week horizon.</li>
+<li>Low competition because CUDA/PyTorch dependency conflicts, persistent volume symlinks, and cold-start optimization filter out generalist no-code sellers.</li>
+<li>Generates direct fee-free leads via <code>r/comfyui</code> and Upwork while costing <strong>$0 on Modal</strong> ($30/mo Starter credit with $30 hard cap) and <strong>~$2–$5 on RunPod</strong> (out of a $10 deposit).</li>
+<li><strong>Activation Trigger:</strong> Even if your Primary Service closes your first dollar in December, you still launch this Backup Service in <strong>January 1–14 (Days 86–99)</strong> so you enter mid-January with <em>two</em> tightly coupled, complementary infrastructure offers. If Primary Service outreach stalls during Dec 26–28, you immediately activate a lightweight Modal vLLM scale-to-zero demo (built on Day 79) to pitch serverless GPU micro-tasks as well.</li>
+</ul>
+<h3 id="3-3-explicit-anti-scope-filter-what-you-must-decline">3.3 Explicit Anti-Scope Filter (What You MUST Decline)</h3>
+<p>To protect your time, reputation, and long-term AI Inference trajectory, <strong>politely decline</strong>:</p>
+<ul>
+<li>Multi-page React, Next.js, Flutter, or WordPress frontend builds.</li>
+<li>Generic Zapier/Make marketing funnels or scraping bots unrelated to AI serving/backends.</li>
+<li>Custom LLM pre-training, full-parameter fine-tuning, or custom CUDA kernel work.</li>
+<li>Multi-node Kubernetes production clusters or HIPAA/SOC2 compliance sign-offs.</li>
+<li>Underpriced exploitative listings (e.g., &quot;$270 fixed for Senior MLOps + full CI/CD + K8s&quot;).</li>
+</ul>
+<hr />
+<h2 id="4-deliverable-5-first-dollar-execution-strategy-honest-deadline-assessment">4. Deliverable 5: First-Dollar Execution Strategy &amp; Honest Deadline Assessment</h2>
+<h3 id="4-1-honest-reality-check-on-the-january-1-2027-deadline">4.1 Honest Reality Check on the January 1, 2027 Deadline</h3>
+<aside class="callout callout-warning"><strong>WARNING</strong><br><strong>Brutally Honest Assessment (No Fabricated Certainty):</strong>
+Becoming <strong>technically deliverable-ready</strong> by December 19 is <strong>~95% realistic</strong> because you are starting from Day 60, not Day 1.
+However, having <strong>at least USD 1 legitimately earned AND settled into your bank account by 11:59 PM on January 1, 2027</strong> faces <strong>two real external obstacles</strong> that pure technical skill cannot erase:</p>
+<ol>
+<li><strong>Western Holiday Freeze (Dec 23 – Jan 2):</strong> Phase 4 runs Dec 26–31—literally the slowest hiring week of the calendar year for US, UK, and EU startups and agencies.</li>
+<li><strong>Marketplace Settlement Delays in Pakistan:</strong> Even if you win and complete an Upwork fixed-price contract on December 28, Upwork enforces a <strong>5-day security clearing period</strong> after milestone approval plus <strong>~4 business days</strong> for Direct-to-Local-Bank PKR transfer (funds land ~January 6–9, 2027). Fiverr enforces a <strong>14-day clearing period</strong> plus a 20% fee.</li>
+</ol>
+</blockquote>
+<p><strong>How We Engineer the Highest Realistic Probability of &gt;= $1 Cleared by Jan 1, 2027:</strong></p>
+<ol>
+<li><strong>Pull Soft Outreach Forward by 6 Days:</strong> Start helpful, non-spammy community troubleshooting on <strong>Day 78 (Dec 24)</strong>—answering live broken Docker/Ollama/vLLM/LiteLLM threads—so conversations are already warm entering Dec 26.</li>
+<li><strong>Target Non-Holiday Buyers + Fast-Clearing Rails First (Dec 26–31):</strong> Alongside Upwork sniper bids, actively pitch <strong>Pakistani software houses/startups, UAE/MENA &amp; APAC builders, indie SaaS founders, and technical Discord/Reddit builders</strong> who work through late December and can settle a <strong>$25–$200 micro-project within 24–72 hours</strong> via <strong>Wise-to-Pakistan-IBAN</strong> (client sends PKR straight to your 24-character Pakistani bank IBAN; you do not need a Wise account) or <strong>local Raast/IBAN</strong> (for Pakistani tech clients—completely legitimate technical work!).</li>
+<li><strong>Define the Closest Achievable Fallback Milestone Transparently:</strong>
+<ul>
+<li><strong>Target Milestone (Stretch-Achievable by Jan 1, 2027):</strong> Paid micro-project ($25–$250) delivered + &gt;= $1 received directly via Wise-to-IBAN, local Raast/IBAN, Contra, or Upwork milestone release.</li>
+<li><strong>Minimum Acceptable Year-End Gate (High-Confidence by Dec 31, 2026):</strong> Live portfolio repo + 2.5-min Loom demo + Contra/Upwork live + 20+ personalized diagnostic pitches + &gt;= 2 active technical scoping threads (or a funded escrow milestone clearing in Week 1 of January).</li>
+<li><strong>Closest High-Confidence Cleared-Payment Milestone (If Holiday/Escrow Lag Hits):</strong> <strong>January 15–31, 2027</strong>—first cleared international payment ($150–$600) in your Pakistani bank account + first verified platform review.</li>
+</ul>
+</li>
+</ol>
+<h3 id="4-2-the-8-stage-first-dollar-funnel-never-confuse-activity-with-earnings">4.2 The 8-Stage First-Dollar Funnel (Never Confuse Activity with Earnings)</h3>
+<p>Track every single stage separately. <strong>Only Stage 8 counts as achieving your first dollar.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Milestone</th>
+<th>Counts as Earnings?</th>
+<th>Objective Verification Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Skill Acquired</strong></td>
+<td>You can deploy &amp; debug the full Primary stack cleanly</td>
+<td>No</td>
+<td>Phase 1 Gate passed (local + GPU smoke tests green)</td>
+</tr>
+<tr>
+<td><strong>2. Project Built</strong></td>
+<td>Working <code>private-llm-gateway-kit</code> passes chaos failover &amp; auth tests</td>
+<td>No</td>
+<td>Green <code>pytest</code> output + recorded failover logs</td>
+</tr>
+<tr>
+<td><strong>3. Portfolio Published</strong></td>
+<td>Public GitHub repo + 2.5-min Loom + Contra/Upwork profiles live</td>
+<td>No</td>
+<td>Public URLs accessible in incognito browser</td>
+</tr>
+<tr>
+<td><strong>4. Proposals / Pitches Sent</strong></td>
+<td>Personalized diagnostic bids &amp; direct technical outreach sent</td>
+<td>No</td>
+<td>Logged in Outreach Tracker (target: 20–30 quality pitches)</td>
+</tr>
+<tr>
+<td><strong>5. Client Response Received</strong></td>
+<td>Buyer replies asking technical/pricing/timeline questions</td>
+<td>No</td>
+<td>Screenshot/link to real two-way thread</td>
+</tr>
+<tr>
+<td><strong>6. Paid Agreement Secured</strong></td>
+<td>Written scope + fixed price + funded escrow or signed milestone</td>
+<td>No (Pending)</td>
+<td>Funded Upwork/Contra milestone or written deposit confirmation</td>
+</tr>
+<tr>
+<td><strong>7. Paid Work Delivered</strong></td>
+<td>Client receives working code, docs, Loom handover &amp; approves</td>
+<td>No (Earned, Unsettled)</td>
+<td>Client approval message / milestone release</td>
+</tr>
+<tr>
+<td><strong>8. Payment Received (&gt;= $1)</strong></td>
+<td><strong>Actual legitimate funds credited to your bank / payout rail</strong></td>
+<td><strong>YES — FIRST DOLLAR ACHIEVED</strong></td>
+<td>Bank credit receipt / Raast / Wise-to-IBAN / Upwork payout confirmation</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Excluded forever from Stage 8:</em> GitHub stars, unpaid internships, free favors, fake test transfers, or hypothetical estimates.</p>
+<h3 id="4-3-pakistan-payment-card-tax-reality-verified-late-2026-rules">4.3 Pakistan Payment, Card &amp; Tax Reality (Verified Late-2026 Rules)</h3>
+<p>Do <strong>not</strong> follow outdated 2023–2024 Pakistani freelance blogs. Operate strictly on verified December 2026 rules from your market research:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Recommended Rail (Dec 2026)</th>
+<th>Fees, Limits &amp; Critical Caveats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Receiving Upwork Payouts</strong></td>
+<td><strong>Upwork Direct to Local Bank</strong> (CNIC-matched personal account: Bank Alfalah, Meezan, HBL, or BOP)</td>
+<td><strong>$0.99 flat fee</strong> per withdrawal ($100–$8,999 limit; ~4 business days in PKR). Bank name MUST exactly match verified CNIC/Upwork ID.</td>
+</tr>
+<tr>
+<td><strong>Receiving Direct International Micro-Payments (Fastest for Dec 26–31!)</strong></td>
+<td><strong>Client Wise → Your 24-char Pakistani Bank IBAN</strong></td>
+<td>Wise still does <strong>not</strong> allow Pakistani residents to open multi-currency USD balances/cards—<strong>never pay third parties claiming Wise access</strong>. Foreign clients <em>can</em> send PKR from <em>their</em> Wise directly into your PK IBAN (often settles in 1–2 business days!).</td>
+</tr>
+<tr>
+<td><strong>Receiving Direct US Business ACH (Longer-Term)</strong></td>
+<td><strong>Elevate Pay</strong> <em>(initiate verification early on Day 76)</em></td>
+<td>Free incoming US ACH from <strong>business</strong> accounts (personal transfers rejected), <strong>$1.50 flat PKR withdrawal</strong>, SBP PRC code <code>9186</code> supported. Verify live FX rate in-app before withdrawing; onboarding can take 48 hrs to several weeks.</td>
+</tr>
+<tr>
+<td><strong>Receiving Local Pakistani Tech Client Payments</strong></td>
+<td><strong>Raast / Direct Bank IBAN</strong></td>
+<td>Instant, $0 fee, 100% legitimate for paid micro-fixes delivered to Pakistani software houses, agencies, or startups during the Dec 24–31 Western holiday week.</td>
+</tr>
+<tr>
+<td><strong>Backup Marketplace Rail</strong></td>
+<td><strong>Payoneer</strong></td>
+<td>Required only if you ever use Fiverr or a client insists on Payoneer; expect <strong>~4.5–5% all-in drag</strong> (fees + FX spread). Avoid crypto rails (bank account freeze risk + zero PRC compliance).</td>
+</tr>
+<tr>
+<td><strong>Paying for Cloud GPUs &amp; Upwork Connects</strong></td>
+<td><strong>NayaPay Visa Virtual/Debit Card</strong></td>
+<td>Cheaper than SadaPay (~6.96% non-PKR fee) on international SaaS/cloud charges ($0.25 flat + Visa settlement). Under <strong>Finance Act 2026 (Sec 236Y)</strong>, international card withholding tax dropped 90% to <strong>0.5% (ATL filer) / 1% (non-filer)</strong>.</td>
+</tr>
+<tr>
+<td><strong>Tax &amp; Export Compliance (Once Recurring USD Starts)</strong></td>
+<td><strong>FBR NTN + PSEB Freelancer Registration</strong></td>
+<td><strong>0.25% Final Tax Regime (Sec 154A)</strong> extended through June 30, 2029—requires bank-issued <strong>Proceeds Realization Certificate (PRC)</strong> for every foreign remittance. Do not spend December on paperwork before earning; register in March 2027 once consistent USD inflows begin.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-4-ethical-non-spam-client-acquisition-channels-ranked-for-dec-26-31">4.4 Ethical, Non-Spam Client Acquisition Channels (Ranked for Dec 26–31)</h3>
+<ol>
+<li><strong>Channel 1 — Direct Technical Communities &amp; Value-First Troubleshooting (Best for Fast Dec 26–31 Cash):</strong>
+<ul>
+<li>Monitor <code>r/LocalLLaMA</code>, <code>r/Ollama</code>, <code>r/selfhosted</code>, <code>r/FastAPI</code>, <code>r/comfyui</code>, and official LiteLLM / vLLM / Open WebUI Discord servers daily.</li>
+<li><strong>Rule:</strong> Post a genuinely helpful diagnostic answer publicly first (never drop spam links). When a founder/operator replies &quot;Can I pay you to just set this up / fix our Docker stack?&quot;, transition smoothly to a <strong>$50–$200 fixed-scope 48-hour micro-engagement</strong>.</li>
+</ul>
+</li>
+<li><strong>Channel 2 — Local Pakistani &amp; MENA/UAE Agencies &amp; Indie Founders (Zero Christmas Shutdown):</strong>
+<ul>
+<li>Target small AI/software agencies in Lahore, Islamabad, Karachi, Faisalabad, and Dubai via LinkedIn and developer communities. Many agencies build chatbots/RAG apps for clients using fragile local setups or unmanaged OpenAI keys and gladly outsource a <strong>$50–$250 Dockerized FastAPI + LiteLLM + Langfuse gateway</strong> setup.</li>
+</ul>
+</li>
+<li><strong>Channel 3 — Sniper Upwork Bidding (Strict Discipline — Never Burn Connects):</strong>
+<ul>
+<li><strong>Hard Budget Cap:</strong> Maximum <strong>$15–$20 total Connects</strong> in late December (100–133 Connects; ~6–10 hyper-targeted bids). <strong>Never boost bids</strong> as a new profile.</li>
+<li><strong>Strict 4-Filter Gate before spending a single Connect:</strong>
+<ol>
+<li>Client payment method is <strong>Verified</strong>.</li>
+<li>Job posted <strong>&lt; 6 hours ago</strong> (or actively interviewing with &lt; 15 proposals).</li>
+<li>Explicit mention of <strong>Ollama, vLLM, Open WebUI, LiteLLM, Langfuse, Docker Compose, FastAPI LLM API, or RunPod/Modal</strong>.</li>
+<li>Scope is <strong>100% independently deliverable</strong> by you within the client's timeline.</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>Channel 4 — Contra (Zero-Commission Storefront):</strong>
+<ul>
+<li>Publish a crisp portfolio-first profile (<code>0%</code> freelancer commission) embedding your GitHub repo and 2.5-min Loom walkthrough so direct leads see professional proof immediately.</li>
+</ul>
+</li>
+<li><strong>Deprioritize Fiverr</strong> for December: 20% flat fee + 14-day clearing delay + race-to-the-bottom gig ranking makes it poor ROI for a 25-day sprint.</li>
+</ol>
+<h3 id="4-5-honest-proposal-outreach-structure-zero-fake-experience">4.5 Honest Proposal &amp; Outreach Structure (Zero Fake Experience)</h3>
+<p>Never fabricate years of enterprise experience or claim you built things you didn't. Instead, <strong>lead with verifiable competence and risk reversal</strong>:</p>
+<blockquote>
+<p><strong>Template A — Upwork Sniper Proposal (Under 140 Words)</strong></p>
+<p>Hi [Client Name],</p>
+<p>I read your post about [specific technical issue, e.g., deploying a private Ollama + Open WebUI stack / adding LiteLLM failover and cost tracking to your FastAPI backend]. The two failure points that usually bite teams here are [specific technical diagnosis #1, e.g., exposing port 11434/8000 without Nginx Bearer auth] and [diagnosis #2, e.g., unpinned container tags or missing Redis/spend caps].</p>
+<p>I just packaged and stress-tested this exact Docker Compose stack (FastAPI SSE streaming + Ollama/vLLM + LiteLLM fallback + Redis cache + self-hosted Langfuse + Nginx auth). Here is a 2-minute walkthrough showing live failover when the primary LLM container is killed: <strong>[Loom Link]</strong> | Repo: <strong>[GitHub Link]</strong>.</p>
+<p>To keep this zero-risk for you, I am happy to start with a small fixed milestone ([e.g., $75–$150]) to get the core authenticated container stack running and verified with automated smoke tests on your server within 48 hours.</p>
+<p>Quick question: are you deploying on a CPU-only Ubuntu VPS or an NVIDIA GPU host?</p>
+<p>Best,
+[Your Name]</aside>
+<blockquote>
+<p><strong>Template B — Honest Technical Boundary Script (When a Client Asks for Out-of-Scope Work)</strong></p>
+<p>&quot;I can reliably own the backend infrastructure side—Docker Compose packaging, async FastAPI streaming, Ollama/vLLM serving, LiteLLM failover/spend caps, Langfuse tracing, and Nginx security—and deliver automated smoke tests plus a handover runbook. I don't build custom React/WordPress UIs [or multi-node Kubernetes clusters], so I'd rather be upfront than waste your time. If you'd like, I can deliver the clean OpenAI-compatible API layer your frontend developer can plug straight into.&quot;</aside>
+<hr />
+<h2 id="5-deliverable-7-portfolio-project-specification">5. Deliverable 7: Portfolio Project Specification</h2>
+<p>Do <strong>not</strong> build an academic toy or a generic ChatGPT wrapper. Build <strong>one primary commercial-grade repository</strong> during Dec 13–19 (Days 67–73) that directly sells your Primary Service, plus <strong>one optional lightweight supporting micro-project</strong> on Day 79 if you are ahead of schedule.</p>
+<h3 id="5-1-primary-portfolio-project-private-llm-gateway-kit">5.1 Primary Portfolio Project: <code>private-llm-gateway-kit</code></h3>
+<p><strong>Tagline:</strong> <em>One-Command Self-Hosted LLM &amp; Resilient AI Gateway (Ollama / vLLM + Async FastAPI + LiteLLM Failover + Redis Cache + Self-Hosted Langfuse + Nginx Auth)</em></p>
+<h4 id="1-real-client-problem-it-solves">1. Real Client Problem It Solves</h4>
+<p>Small businesses, agencies, and early-stage AI startups face four immediate operational failures when putting LLMs into production:</p>
+<ol>
+<li><strong>Data Privacy &amp; Vendor Lock-In:</strong> Sending sensitive documents to external APIs or paying $20–$30/seat/month across teams.</li>
+<li><strong>Silent Downtime:</strong> A single local runtime or commercial API crashes/rate-limits and takes down the entire product.</li>
+<li><strong>Runaway Agent Spend &amp; Blind Operations:</strong> Buggy loops burn hundreds of dollars in tokens overnight because there are no hard daily budget caps or per-request traces.</li>
+<li><strong>Insecure Prototype Plumbing:</strong> Engineers expose port <code>8000</code> or <code>11434</code> directly to the internet without Bearer auth, rate limits, pinned Docker tags, or reproducible <code>.env</code> configs.</li>
+</ol>
+<h4 id="2-working-solution-architecture">2. Working Solution &amp; Architecture</h4>
+<p>A single-command (<code>docker compose up -d</code>) production starter stack that runs locally on a modest laptop (<code>docker-compose.yml</code> using Ollama <code>qwen2.5:1.5b</code> / <code>llama3.2:1b</code>) and swaps cleanly to a single NVIDIA GPU (<code>docker-compose.gpu.yml</code> using pinned vLLM V1) without changing a single line of client application code.</p>
+<pre><code class="language-text">Client / Web App / curl / Open WebUI
+            │  (HTTPS / Bearer Token + Rate Limit)
+            ▼
+    ┌───────────────┐
+    │  Nginx Proxy  │  (Port 80/443 — ONLY public port)
+    └───────┬───────┘
+            │  (Internal Docker Network)
+            ▼
+    ┌─────────────────────────────────────────┐
+    │  FastAPI Inference Gateway (Port 8000)  │  ← Reuses Days 50-60!
+    │  • Bearer Auth &amp; Request ID middleware  │
+    │  • /v1/chat/completions (SSE Streaming) │
+    │  • /v1/extract (Pydantic JSON schema)   │
+    │  • /healthz, /readyz, /metrics (Prom)   │
+    │  • Bounded admission &amp; graceful drain   │
+    └───────┬─────────────────────────┬───────┘
+            │                         │
+            ▼                         ▼
+    ┌───────────────────┐     ┌────────────────────┐
+    │  LiteLLM Proxy    │◄───►│   Redis Cache &amp;    │
+    │  • Primary: Local │     │   Spend State      │
+    │    Ollama / vLLM  │     │   (Prompt cache +  │
+    │  • Fallback 1:    │     │   Hard daily cap)  │
+    │    Groq Free API  │     └────────────────────┘
+    │  • Fallback 2:    │
+    │    Gemini Free API│
+    └───────┬───────────┘
+            │  (OpenTelemetry / Async Callbacks)
+            ▼
+    ┌───────────────────┐     ┌────────────────────┐
+    │ Self-Hosted       │     │ Prometheus Scrape  │
+    │ Langfuse UI       │     │ (Day 60 Continuity)│
+    │ (Traces + $ Cost) │     │ (TTFT/ITL/Errors)  │
+    └───────────────────┘     └────────────────────┘
+</code></pre>
+<h4 id="3-clean-repository-structure-do-not-overengineer">3. Clean Repository Structure (Do Not Overengineer)</h4>
+<pre><code class="language-text">private-llm-gateway-kit/
+├── docker-compose.yml            # Laptop/CPU profile (Ollama + FastAPI + LiteLLM + Redis + Langfuse + Nginx)
+├── docker-compose.gpu.yml        # Drop-in GPU override (pinned vLLM V1 container)
+├── docker-compose.monitoring.yml # Optional Prometheus scrape overlay (from Day 60)
+├── .env.example                  # Documented env vars (ZERO real keys ever committed)
+├── Makefile                      # make up / make down / make test / make chaos / make clean
+├── nginx/
+│   └── nginx.conf                # Reverse proxy, rate limiting, SSE buffering off, Bearer check
+├── litellm/
+│   └── config.yaml               # Primary Ollama/vLLM -&gt; Fallback Groq/Gemini + Redis cache + budget
+├── gateway/
+│   ├── Dockerfile                # Slim non-root Python 3.11/3.12 image
+│   ├── requirements.txt          # Pinned dependencies
+│   ├── app.py                    # Async FastAPI SSE proxy + /v1/extract + /healthz /readyz /metrics
+│   ├── schemas.py                # Pydantic strict request/response &amp; extraction schemas
+│   └── auth.py                   # Bearer token validation + request ID injection
+├── tests/
+│   ├── test_smoke.py             # Health, auth rejection (401), streaming SSE, JSON extraction
+│   └── test_chaos_failover.py    # Kills primary Ollama container -&gt; proves 0% dropped requests
+├── docs/
+│   ├── ARCHITECTURE.md           # System diagram + VRAM/CPU sizing notes
+│   ├── FAILURE_MODES.md          # 3 real bugs encountered &amp; resolved with exact logs/fixes
+│   └── CLIENT_RUNBOOK.md         # 10-min deploy, key rotation, rollback &amp; troubleshooting guide
+└── README.md                     # Executive summary, Loom embed, quickstart, benchmark table
+</code></pre>
+<h4 id="4-mandatory-tests-quantitative-proof-zero-fake-numbers">4. Mandatory Tests &amp; Quantitative Proof (Zero Fake Numbers)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Verification Test</th>
+<th>Pass Condition</th>
+<th>Commercial Proof Demonstrated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auth Security Test</strong></td>
+<td>Requests without <code>Authorization: Bearer &lt;KEY&gt;</code> return <code>401</code>; direct port <code>11434</code>/<code>4000</code> unreachable externally.</td>
+<td>Proves basic production security hygiene.</td>
+</tr>
+<tr>
+<td><strong>SSE Streaming &amp; Cancel Test</strong></td>
+<td>Tokens stream incrementally (<code>X-Accel-Buffering: no</code> in Nginx); mid-stream client cancel cleans up backend task cleanly.</td>
+<td>Proves real async Python &amp; Nginx SSE competence.</td>
+</tr>
+<tr>
+<td><strong>Chaos Failover Test</strong></td>
+<td>Stop <code>ollama</code> container mid-test (<code>docker compose stop ollama</code>); LiteLLM routes seamlessly to Groq/Gemini fallback with <strong>0% failed client requests</strong>; record failover latency in ms.</td>
+<td>Proves resilience against model/provider outages.</td>
+</tr>
+<tr>
+<td><strong>Redis Cache Speedup Test</strong></td>
+<td>Send identical prompt twice; measure TTFT before vs. after Redis cache hit (target <strong>&gt;80% TTFT reduction</strong>).</td>
+<td>Proves immediate cost &amp; latency savings.</td>
+</tr>
+<tr>
+<td><strong>Hard Spend Circuit Breaker Test</strong></td>
+<td>Set virtual key budget to <code>$0.001</code> or tiny request cap; verify LiteLLM returns deterministic budget-exceeded error instead of letting a loop run wild.</td>
+<td>Proves protection against runaway agent bills.</td>
+</tr>
+<tr>
+<td><strong>GPU vLLM Swap Proof</strong></td>
+<td>Run 15–30 min validation on <strong>Vast.ai (~$0.20–$1.00)</strong> or <strong>Google Colab Pro</strong> confirming <code>docker-compose.gpu.yml</code> serves vLLM through the exact same FastAPI contract.</td>
+<td>Proves readiness for GPU-hosted production workloads.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="5-demonstration-asset-2-5-minute-loom-video-script">5. Demonstration Asset (2.5-Minute Loom Video Script)</h4>
+<ul>
+<li><strong>0:00–0:25:</strong> State the business problem (privacy, downtime, runaway token costs, exposed ports) and show <code>make up</code> launching the clean stack.</li>
+<li><strong>0:25–0:55:</strong> Send an authenticated streaming request (show 401 without token → 200 streaming with token) and a structured <code>/v1/extract</code> JSON request.</li>
+<li><strong>0:55–1:35:</strong> <strong>The Money Shot (Live Chaos Failover):</strong> Run <code>docker compose stop ollama</code> on screen, resend the request, show it succeed automatically via Groq/Gemini fallback with zero code change.</li>
+<li><strong>1:35–2:05:</strong> Open self-hosted <strong>Langfuse</strong> showing the exact trace span, fallback metadata, latency, and token cost; trigger the budget cap to show runaway spend blocked.</li>
+<li><strong>2:05–2:30:</strong> Show <code>FAILURE_MODES.md</code> + <code>CLIENT_RUNBOOK.md</code> and end with a clear call to action (&quot;I deploy and customize this stack for startups and agencies in 2–5 days&quot;).</li>
+</ul>
+<h4 id="6-resource-cost-budget-fits-your-constraints">6. Resource &amp; Cost Budget (Fits Your Constraints)</h4>
+<ul>
+<li><strong>Local Laptop:</strong> Runs Ollama (<code>qwen2.5:1.5b</code> or <code>llama3.2:1b</code> quantized Q4 — needs only ~1.5–2 GB RAM), FastAPI, LiteLLM, Redis, Nginx, and Langfuse (or lightweight Langfuse cloud free tier fallback if laptop RAM is &lt; 8 GB—document clearly!).</li>
+<li><strong>External Fallback APIs:</strong> Groq Free Tier + Google AI Studio (Gemini) Free Tier = <strong>$0</strong>.</li>
+<li><strong>GPU vLLM Verification:</strong> Google Colab Pro (already owned) or <strong>~$0.50–$1.00</strong> on Vast.ai RTX 3090 ($0.20/hr).</li>
+</ul>
+<h3 id="5-2-optional-supporting-micro-project-day-79-only-if-primary-is-100-published">5.2 Optional Supporting Micro-Project (Day 79 — Only If Primary Is 100% Published)</h3>
+<p><strong>Name:</strong> <code>modal-vllm-zero-idle-starter</code></p>
+<ul>
+<li><strong>Scope:</strong> A single clean <code>modal_vllm.py</code> (~120 lines) + <code>client_smoke.py</code> deploying a small open-weight model (<code>Qwen/Qwen2.5-3B-Instruct</code>) on <strong>Modal Starter</strong> ($30/mo free credit with $30 hard cap), using a Modal Volume for weight caching, printing exact cold-start vs. warm-start seconds, and scaling back to <code>$0</code> idle spend.</li>
+<li><strong>Why Optional &amp; Small:</strong> Takes only 2–3 hours on Day 79, stays tightly scoped, and lets you credibly respond if a serverless GPU lead appears during Dec 26–31 before your full January serverless build (Days 86–99).</li>
+</ul>
+<hr />
+<h2 id="6-deliverable-4-december-7-31-first-dollar-sprint-days-61-85">6. Deliverable 4: December 7–31 First-Dollar Sprint (Days 61–85)</h2>
+<p><strong>Time Contract:</strong> Designed for a Pakistani CS student balancing university obligations (<strong>3–4 focused hours/day</strong>; compressed minimum <strong>2.5 hours/day</strong> on exam/class-heavy days).
+<strong>No Video/Doc Dump Rule:</strong> Every single day ends with a verifiable file, live container, passing test, published link, or real commercial action.</p>
+<h3 id="sprint-overview-map">Sprint Overview Map</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Dates (2026)</th>
+<th>Curriculum Days</th>
+<th>Primary Objective</th>
+<th>Dominant Tier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase 1: Skill Acquisition</strong></td>
+<td>Mon Dec 7 – Sat Dec 12</td>
+<td><strong>Days 61–66</strong></td>
+<td>Learn only the missing commercial stack pieces (Ollama, LiteLLM, Redis caps, Langfuse, Nginx auth, GPU swap) + activate free/micro infra</td>
+<td><code>P0</code> (70% skill / 20% setup / 10% vLLM continuity)</td>
+</tr>
+<tr>
+<td><strong>Phase 2: Build Demonstrable Proof</strong></td>
+<td>Sun Dec 13 – Sat Dec 19</td>
+<td><strong>Days 67–73</strong></td>
+<td>Build, chaos-test, document, and publish <code>private-llm-gateway-kit</code> + record 2.5-min Loom walkthrough</td>
+<td><code>P1</code> (Build + Test + Docs + Video)</td>
+</tr>
+<tr>
+<td><strong>Phase 3: Productize the Skill</strong></td>
+<td>Sun Dec 20 – Fri Dec 25</td>
+<td><strong>Days 74–79</strong></td>
+<td>Define clear offers, scoping/SOW, Pakistan payment rails, launch Contra &amp; Upwork, start non-spam community value seeding</td>
+<td><code>P0</code> (Commercial packaging + soft launch)</td>
+</tr>
+<tr>
+<td><strong>Phase 4: Client Acquisition &amp; Paid Delivery</strong></td>
+<td>Sat Dec 26 – Thu Dec 31</td>
+<td><strong>Days 80–85</strong></td>
+<td>Execute direct + agency + Upwork sniper outreach, close a paid micro-project, deliver cleanly, collect first dollar</td>
+<td><code>P0</code> (Pipeline -&gt; Paid Delivery -&gt; Settlement)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="phase-1-skill-acquisition-december-7-12-2026-days-61-66">Phase 1: Skill Acquisition (December 7–12, 2026 — Days 61–66)</h3>
+<section class="day-card" data-day="61"><h4 id="day-61-mon-dec-7-p0-monetization-critical">Day 61 (Mon, Dec 7) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Free/Micro-Budget Infra Onboarding + Dockerized Ollama &amp; Open WebUI Private Stack</li>
+<li><strong>Learning Objective:</strong> Provision your zero-cost/micro-budget builder accounts and deploy a persistent, local private LLM workspace using Docker Compose (<code>ollama</code> + <code>open-webui</code>).</li>
+<li><strong>Why I Need It:</strong> SMB private-LLM setups are the fastest beginner freelance wedge, and activating GitHub Student Pack, Groq/Gemini free keys, Kaggle, and NayaPay on Day 61 prevents verification delays from blocking you in Week 3.</li>
+<li><strong>Industry or Client Relevance:</strong> Directly matches active Upwork/Freelancer listings requesting private internal ChatGPT workspaces without exposing company data to external APIs.</li>
+<li><strong>Prerequisites:</strong> Days 1–14 Dockerfiles &amp; Linux shell basics; Docker Desktop/WSL2 installed on laptop.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li><em>(45m)</em> Submit/verify: <strong>GitHub Student Developer Pack</strong> (university email/ID for $100 Azure + Copilot Student), <strong>Groq</strong> &amp; <strong>Google AI Studio</strong> free API keys, <strong>Kaggle</strong> phone verification (30 hrs/wk Dual T4), and confirm <strong>NayaPay</strong> Visa + CNIC-matched Pakistani bank IBAN status.</li>
+<li><em>(2.5h)</em> Write a clean <code>docker-compose.yml</code> running pinned <code>ollama/ollama</code> (with a named volume so weights persist across restarts) + <code>ghcr.io/open-webui/open-webui</code>, pull a laptop-friendly quantized model (<code>qwen2.5:1.5b</code> or <code>llama3.2:1b</code>), and verify OpenAI-compatible streaming from <code>curl</code> and a 25-line Python <code>httpx</code> script.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> Working <code>labs/day61-ollama/docker-compose.yml</code>, <code>.env.example</code>, <code>test_ollama_stream.py</code>, and an account readiness checklist noting pending verifications.</li>
+<li><strong>Completion Criteria:</strong> <code>docker compose down &amp;&amp; docker compose up -d</code> restarts cleanly without re-downloading weights; Python script streams tokens from Ollama's <code>/v1/chat/completions</code> endpoint; free Groq and Gemini API keys return HTTP <code>200</code> on a test prompt.</li>
+</ul>
+</section><section class="day-card" data-day="62"><h4 id="day-62-tue-dec-8-p0-monetization-critical">Day 62 (Tue, Dec 8) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> LiteLLM Proxy &amp; Multi-Provider Automatic Fallback Routing</li>
+<li><strong>Learning Objective:</strong> Configure LiteLLM Proxy in Docker to present one unified OpenAI-compatible API that routes primary requests to local Ollama and automatically fails over to Groq and Gemini free tiers when Ollama is stopped or times out.</li>
+<li><strong>Why I Need It:</strong> Clients pay significantly more for <em>reliability</em> than for a fragile single-model container; automatic failover eliminates single-provider downtime.</li>
+<li><strong>Industry or Client Relevance:</strong> Active late-2026 Upwork contracts explicitly request LiteLLM gateways combining self-hosted models with third-party fallbacks.</li>
+<li><strong>Prerequisites:</strong> Day 61 Docker Compose Ollama stack + Groq/Gemini free API keys.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Add <code>litellm</code> container to your Compose stack using a pinned image tag and <code>litellm/config.yaml</code> defining a <code>model_group</code> with <code>ollama/qwen2.5:1.5b</code> (priority 1), <code>groq/llama-3.1-8b-instant</code> (fallback 1), and <code>gemini/gemini-2.5-flash</code> (fallback 2), with strict short timeouts (<code>timeout: 15</code>) and bounded retries (<code>num_retries: 1</code>).</li>
+<li>Write a small Python <code>httpx</code> test script (<code>test_failover.py</code>) that sends 5 requests, pauses while you run <code>docker compose stop ollama</code>, and sends 5 more requests—logging which backend served each response and total failover latency.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> <code>labs/day62-litellm/config.yaml</code>, updated <code>docker-compose.yml</code>, <code>test_failover.py</code>, and saved JSON log proving live failover.</li>
+<li><strong>Completion Criteria:</strong> Stopping the Ollama container mid-session causes <strong>0 failed client requests</strong>; the Python test script automatically receives valid completions from Groq/Gemini and logs the fallback transition cleanly.</li>
+</ul>
+</section><section class="day-card" data-day="63"><h4 id="day-63-wed-dec-9-p0-monetization-critical">Day 63 (Wed, Dec 9) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Redis Prompt Caching &amp; Hard Daily Spend Circuit Breakers</li>
+<li><strong>Learning Objective:</strong> Attach Redis to LiteLLM Proxy to cache repeated prompts and enforce per-key rate limits (<code>rpm</code>/<code>tpm</code>) and hard daily dollar budget caps (<code>max_budget</code>).</li>
+<li><strong>Why I Need It:</strong> Standard monitoring only tells a client <em>after</em> a runaway agent loop drains their API card; hard proxy spend caps and caching create tangible ROI you can pitch directly.</li>
+<li><strong>Industry or Client Relevance:</strong> Directly solves one of late-2026's top production pain points—runaway agentic spend and redundant prompt token bills.</li>
+<li><strong>Prerequisites:</strong> Day 62 LiteLLM Proxy running in Docker Compose.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Add a pinned <code>redis:7-alpine</code> service with persistence enabled and wire LiteLLM's <code>cache_params</code> to Redis.</li>
+<li>Generate two virtual API keys with LiteLLM (or configure Postgres-backed key budgets / proxy middleware guard): one normal key and one restricted test key (<code>max_budget: 0.001</code> or strict <code>rpm_limit: 2</code>).</li>
+<li>Write a Python timing script (<code>bench_cache_and_cap.py</code>) that sends the same prompt 5 times to measure cold vs. cached TTFT, then deliberately triggers the rate/budget cap and asserts a deterministic HTTP <code>429</code>/budget-exceeded response.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> Updated <code>config.yaml</code>, <code>docker-compose.yml</code> with Redis, <code>bench_cache_and_cap.py</code>, and a Markdown measurement table showing cold vs. cached TTFT.</li>
+<li><strong>Completion Criteria:</strong> Cached repeat prompts show <strong>&gt;80% lower TTFT</strong> than uncached calls; exceeding the configured rate or budget cap returns a clean, deterministic error without forwarding extra calls to the upstream LLM.</li>
+</ul>
+</section><section class="day-card" data-day="64"><h4 id="day-64-thu-dec-10-p0-monetization-critical">Day 64 (Thu, Dec 10) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Self-Hosted Langfuse Observability &amp; Token Cost Tracing</li>
+<li><strong>Learning Objective:</strong> Deploy Langfuse (self-hosted via Docker Compose, or document low-RAM fallback to Langfuse Free Cloud if laptop has &lt;=8 GB RAM) and wire LiteLLM + Python calls to stream traces, latency, and token/cost telemetry automatically.</li>
+<li><strong>Why I Need It:</strong> Visual Langfuse dashboards are the single easiest artifact for non-technical founders to understand during a 2-minute Loom demo—far more persuasive than raw JSON logs. <em>(Note: Use Langfuse, NOT Helicone, which went into maintenance mode in March 2026.)</em></li>
+<li><strong>Industry or Client Relevance:</strong> High late-2026 demand across Upwork and consultancies (e.g., AED 15,000 / ~$4,080 UAE Langfuse assessment benchmarks) for LLM observability and token FinOps.</li>
+<li><strong>Prerequisites:</strong> Days 62–63 LiteLLM Proxy + Days 57–60 telemetry fundamentals.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Add Langfuse (or connect LiteLLM <code>success_callback: [&quot;langfuse&quot;]</code> / <code>failure_callback: [&quot;langfuse&quot;]</code> with <code>.env</code> keys) and verify zero secret hardcoding.</li>
+<li>Run 10 mixed requests (normal, cached, fallback-triggered, and intentionally malformed) and inspect every trace in the Langfuse UI—verifying input/output tokens, model name, latency, and fallback error capture.</li>
+<li>Export 2 clean screenshots of the trace view and latency/cost dashboard for future portfolio docs.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> Working Langfuse tracing integration, <code>notes/day64-langfuse-ram-budget.md</code> (documenting RAM footprint on your laptop vs. a 16 GB client VPS), and 2 trace screenshots.</li>
+<li><strong>Completion Criteria:</strong> Every request sent through the gateway appears in Langfuse within 5 seconds with accurate model tag, token count, latency, and error status (for the forced failure case).</li>
+</ul>
+</section><section class="day-card" data-day="65"><h4 id="day-65-fri-dec-11-p0-monetization-critical">Day 65 (Fri, Dec 11) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Nginx Reverse Proxy, Bearer Authentication, Rate Limiting &amp; <code>.env</code> Security Hardening</li>
+<li><strong>Learning Objective:</strong> Lock down all internal inference/proxy ports so only Nginx is publicly exposed, enforcing Bearer authentication, request rate limits, proper SSE streaming headers (<code>proxy_buffering off</code>), and non-root container hygiene.</li>
+<li><strong>Why I Need It:</strong> Auditing AI-generated code and securing exposed port <code>8000</code>/<code>11434</code> deployments is a top skill separating paid engineers from amateurs—and a direct Upwork job category (Docker/FastAPI security audits).</li>
+<li><strong>Industry or Client Relevance:</strong> Real client servers routinely get scraped or abused when Ollama/vLLM ports are bound to <code>0.0.0.0</code> without authentication.</li>
+<li><strong>Prerequisites:</strong> Days 50–56 FastAPI service + Day 61–64 Compose network.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Write <code>nginx/nginx.conf</code> proxying <code>/v1/</code> and <code>/healthz</code> to your FastAPI gateway with <code>proxy_buffering off;</code>, <code>proxy_http_version 1.1;</code>, <code>Connection &quot;&quot;;</code>, <code>limit_req_zone</code> rate limiting, and TLS-ready config (plus self-signed local TLS cert test or Caddy option).</li>
+<li>Remove host <code>ports:</code> bindings from <code>ollama</code>, <code>litellm</code>, and <code>redis</code> in <code>docker-compose.yml</code> so they exist strictly on an internal Docker bridge network.</li>
+<li>Audit your FastAPI <code>Dockerfile</code> to run as a non-root user (<code>USER appuser</code>) and verify <code>.gitignore</code> blocks <code>.env</code> completely.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> <code>nginx/nginx.conf</code>, hardened <code>docker-compose.yml</code>, non-root <code>Dockerfile</code>, and <code>tests/test_security_headers.py</code>.</li>
+<li><strong>Completion Criteria:</strong> Unauthenticated requests return <code>401</code>; bursting past the Nginx rate limit returns <code>429</code>; <code>ollama</code>/<code>redis</code>/<code>litellm</code> ports are unreachable from host <code>localhost</code>; SSE streaming still delivers token-by-token without Nginx buffering delays.</li>
+</ul>
+</section><section class="day-card" data-day="66"><h4 id="day-66-sat-dec-12-p0-p2-phase-1-gate-10-inference-continuity">Day 66 (Sat, Dec 12) <span class="badge badge-p0">P0/P2 — Phase 1 Gate &amp; 10% Inference Continuity</span></h4>
+<ul>
+<li><strong>Topic:</strong> Integrating Your Day 50–60 FastAPI Wrapper + Single-GPU vLLM Drop-In Validation</li>
+<li><strong>Learning Objective:</strong> Connect your existing async FastAPI streaming service (from Days 50–60) to the LiteLLM/Ollama/Langfuse stack and prove that swapping the backend to a real GPU vLLM V1 container requires zero code changes.</li>
+<li><strong>Why I Need It:</strong> Closes Phase 1 by proving you can deliver <em>both</em> CPU/local Ollama stacks AND real cloud GPU vLLM stacks while preserving your Day 29–60 inference engineering foundation.</li>
+<li><strong>Industry or Client Relevance:</strong> Directly proves readiness for startups that prototype on Ollama and migrate to vLLM when concurrency rises (recall Winder.AI's Sep 2026 finding: vLLM beats Ollama by ~52× at 50 concurrent requests).</li>
+<li><strong>Prerequisites:</strong> Days 29–35 vLLM basics, Days 50–60 FastAPI + Prometheus, Days 61–65 middleware stack.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li><em>(2h — Core)</em> Wire your Day 50–60 FastAPI service (<code>/v1/chat/completions</code> SSE proxy + <code>/healthz</code> + <code>/readyz</code> + <code>/metrics</code>) cleanly in front of LiteLLM and run an end-to-end local test.</li>
+<li><em>(1.5h — 10% Inference Continuity)</em> Launch a 20–30 minute single-GPU vLLM V1 container (<code>vllm/vllm-openai:&lt;pinned-tag&gt;</code> with <code>--api-key</code>, <code>--gpu-memory-utilization 0.85</code>, <code>--max-model-len 4096</code>, <code>--enable-prefix-caching</code>) on <strong>Google Colab Pro</strong> or a <strong>~$0.20–$0.50 Vast.ai RTX 3090</strong> instance, point LiteLLM to that vLLM URL, and verify streaming + KV-cache/VRAM numbers with <code>nvidia-smi</code>. Terminate the GPU instance immediately after capturing logs!</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> <code>docker-compose.gpu.yml</code>, captured <code>nvidia-smi</code> + vLLM startup/streaming log (<code>logs/day66-vllm-proof.txt</code>), and a clean Phase 1 Gate checklist.</li>
+<li><strong>Completion Criteria (Phase 1 Gate):</strong> You can bring up the entire secured stack locally in &lt;2 minutes, stream tokens, trigger live failover, view Langfuse traces, and prove a working GPU vLLM swap log with zero idle GPU left running.</li>
+</ul>
+<hr />
+</section><h3 id="phase-2-build-something-demonstrable-december-13-19-2026-days-67-73">Phase 2: Build Something Demonstrable (December 13–19, 2026 — Days 67–73)</h3>
+<section class="day-card" data-day="67"><h4 id="day-67-sun-dec-13-p1-portfolio-critical">Day 67 (Sun, Dec 13) <span class="badge badge-p1">P1 — Portfolio-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Clean Portfolio Repository Architecture &amp; One-Command Scaffold (<code>private-llm-gateway-kit</code>)</li>
+<li><strong>Learning Objective:</strong> Create a brand-new, client-ready GitHub repository with clean separation between laptop/CPU (<code>docker-compose.yml</code>), GPU (<code>docker-compose.gpu.yml</code>), and monitoring (<code>docker-compose.monitoring.yml</code>) profiles.</li>
+<li><strong>Why I Need It:</strong> Clients inspect repo cleanliness within 15 seconds; messy study folders (<code>artifacts/day42/</code>) scream &quot;student exercise,&quot; while a crisp <code>Makefile</code> + <code>.env.example</code> signals professional delivery.</li>
+<li><strong>Industry or Client Relevance:</strong> Mirrors production handover repositories expected in freelance contracts and Junior Model Deployment engineering interviews.</li>
+<li><strong>Prerequisites:</strong> Phase 1 Gate passed (Day 66).</li>
+<li><strong>Practical Activity:</strong> Initialize <code>private-llm-gateway-kit</code> (Git + <code>.gitignore</code> + MIT License), create the exact directory layout from Section 5.1, write <code>.env.example</code> with clear comments, pin every Docker image tag (zero <code>:latest</code> tags!), and create a <code>Makefile</code> (<code>up</code>, <code>down</code>, <code>logs</code>, <code>test</code>, <code>chaos</code>).</li>
+<li><strong>Expected Output:</strong> Clean initialized Git repo with <code>Makefile</code>, <code>.env.example</code>, Compose profiles, and an ASCII/Mermaid architecture diagram in <code>docs/ARCHITECTURE.md</code>.</li>
+<li><strong>Completion Criteria:</strong> Running <code>cp .env.example .env &amp;&amp; make up</code> brings up the base infrastructure cleanly on a fresh checkout with zero hardcoded paths or secrets.</li>
+</ul>
+</section><section class="day-card" data-day="68"><h4 id="day-68-mon-dec-14-p1-portfolio-critical">Day 68 (Mon, Dec 14) <span class="badge badge-p1">P1 — Portfolio-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Production FastAPI Gateway — Auth, SSE Streaming &amp; Structured Extraction Endpoint (<code>/v1/extract</code>)</li>
+<li><strong>Learning Objective:</strong> Implement the clean, minimal FastAPI service inside <code>gateway/</code> combining your Day 50–56 async streaming, cancellation, bounded admission, and a high-demand structured JSON extraction endpoint (<code>/v1/extract</code>) validated by Pydantic.</li>
+<li><strong>Why I Need It:</strong> Adding <code>/v1/extract</code> (e.g., extracting structured invoice/lead/resume JSON with strict Pydantic validation and retry-on-invalid-JSON) makes your gateway immediately useful to business/agency buyers who need document/data automation, not just chat.</li>
+<li><strong>Industry or Client Relevance:</strong> Directly bridges self-hosted LLM infrastructure with the #1 SMB business use case (structured document/email extraction).</li>
+<li><strong>Prerequisites:</strong> Day 67 repo scaffold + Days 50–56 FastAPI async/SSE code.</li>
+<li><strong>Practical Activity:</strong> Implement <code>gateway/auth.py</code> (Bearer token + <code>X-Request-ID</code>), <code>gateway/schemas.py</code> (Pydantic request/response + structured extraction schema), and <code>gateway/app.py</code> (<code>/v1/chat/completions</code> streaming SSE with cancellation cleanup, <code>/v1/extract</code> with schema validation + 1 bounded repair retry, <code>/healthz</code>, <code>/readyz</code>).</li>
+<li><strong>Expected Output:</strong> <code>gateway/app.py</code>, <code>gateway/schemas.py</code>, <code>gateway/auth.py</code>, <code>gateway/Dockerfile</code>, <code>gateway/requirements.txt</code>.</li>
+<li><strong>Completion Criteria:</strong> Container builds cleanly as non-root; <code>/v1/chat/completions</code> streams SSE smoothly and cleans up cancelled clients; <code>/v1/extract</code> returns guaranteed valid JSON matching the Pydantic schema (and clean HTTP <code>422</code> on malformed input).</li>
+</ul>
+</section><section class="day-card" data-day="69"><h4 id="day-69-tue-dec-15-p1-portfolio-critical">Day 69 (Tue, Dec 15) <span class="badge badge-p1">P1 — Portfolio-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Failover State Machine, Redis Prompt Caching &amp; Spend Circuit Breakers Inside the Kit</li>
+<li><strong>Learning Objective:</strong> Integrate Day 62–63 LiteLLM routing, Redis caching, and hard budget/rate circuit breakers cleanly into <code>private-llm-gateway-kit</code>, driven strictly by <code>.env</code> variables.</li>
+<li><strong>Why I Need It:</strong> Turns individual Phase 1 lab experiments into an integrated, client-configurable system where a buyer can swap API keys or model names in 60 seconds without editing Python code.</li>
+<li><strong>Industry or Client Relevance:</strong> Directly matches freelance gateway specs requiring multi-provider failover, caching, and spend protection out of the box.</li>
+<li><strong>Prerequisites:</strong> Day 68 working FastAPI gateway inside the repo.</li>
+<li><strong>Practical Activity:</strong> Wire <code>litellm/config.yaml</code> and Redis into <code>docker-compose.yml</code>; add a <code>/v1/status/routing</code> (authenticated) or documented verification command showing active primary/fallback health; test all three paths (local Ollama primary, Groq fallback, Gemini secondary fallback) plus Redis hit and budget-cap trip.</li>
+<li><strong>Expected Output:</strong> Integrated <code>litellm/config.yaml</code>, <code>docker-compose.yml</code>, and verified test output showing primary + fallback + cache + cap behavior.</li>
+<li><strong>Completion Criteria:</strong> All four resilience controls (primary inference, automatic fallback on primary stop, Redis cache hit, and spend/rate cap enforcement) work reproducibly from <code>make up</code>.</li>
+</ul>
+</section><section class="day-card" data-day="70"><h4 id="day-70-wed-dec-16-p1-p2-portfolio-10-observability-continuity">Day 70 (Wed, Dec 16) <span class="badge badge-p1">P1/P2 — Portfolio + 10% Observability Continuity</span></h4>
+<ul>
+<li><strong>Topic:</strong> Dual Observability — Self-Hosted Langfuse Tracing + Prometheus <code>/metrics</code> Overlay</li>
+<li><strong>Learning Objective:</strong> Combine client-friendly LLM tracing (Langfuse) with infrastructure-grade metrics (your Day 57–60 Prometheus <code>/metrics</code> TTFT/ITL histograms and scrape config) in one clean kit.</li>
+<li><strong>Why I Need It:</strong> Langfuse closes freelance founders (cost &amp; prompt visibility); Prometheus closes technical CTOs and MLOps hiring managers (p95/p99 latency &amp; saturation visibility).</li>
+<li><strong>Industry or Client Relevance:</strong> Real late-2026 Upwork listings explicitly pair LiteLLM + Langfuse + Prometheus/Grafana in the same project.</li>
+<li><strong>Prerequisites:</strong> Day 64 Langfuse + Days 57–60 Prometheus instrumentation.</li>
+<li><strong>Practical Activity:</strong> Add <code>gateway/metrics.py</code> (cleanly lifted from Days 58–59: request counter, active gauge, TTFT/ITL histograms with bounded labels only—no prompt/request-ID label cardinality bugs!), wire <code>docker-compose.monitoring.yml</code>, and verify both Langfuse trace capture and Prometheus target <code>UP</code> status simultaneously.</li>
+<li><strong>Expected Output:</strong> <code>gateway/metrics.py</code>, <code>docker-compose.monitoring.yml</code>, <code>monitoring/prometheus.yml</code>, and verified trace + metrics snapshots.</li>
+<li><strong>Completion Criteria:</strong> Running a 10-request test batch populates both Langfuse traces (with latency &amp; token usage) AND Prometheus <code>/metrics</code> histograms with zero service degradation.</li>
+</ul>
+</section><section class="day-card" data-day="71"><h4 id="day-71-thu-dec-17-p1-portfolio-critical">Day 71 (Thu, Dec 17) <span class="badge badge-p1">P1 — Portfolio-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Automated <code>pytest</code> Smoke Suite, Chaos Failover Script &amp; Real GPU Benchmark Proof</li>
+<li><strong>Learning Objective:</strong> Build automated tests that prove auth security, streaming, structured extraction, Redis cache speedup, budget-cap blocking, and live container-kill failover in one command (<code>make test</code> &amp; <code>make chaos</code>).</li>
+<li><strong>Why I Need It:</strong> Automated verification is what transforms a hobby repo into a trustworthy client deliverable and protects you from embarrassing live bugs.</li>
+<li><strong>Industry or Client Relevance:</strong> Proves production QA discipline; also feeds real measured numbers into your README and Loom video.</li>
+<li><strong>Prerequisites:</strong> Days 67–70 complete integrated stack.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Write <code>tests/test_smoke.py</code> (pytest + <code>httpx</code>) verifying <code>401</code> without Bearer key, <code>200</code> <code>/healthz</code> &amp; <code>/readyz</code>, SSE streaming chunks, <code>/v1/extract</code> JSON validity, Redis cache TTFT reduction (&gt;80%), and budget/rate-cap rejection.</li>
+<li>Write <code>tests/test_chaos_failover.py</code> (or <code>scripts/chaos_test.py</code>) that sends traffic, kills <code>ollama</code> container via Docker CLI, asserts 0% failed requests via fallback, restores <code>ollama</code>, and outputs a clean JSON + Markdown evidence table.</li>
+<li>Re-verify <code>docker-compose.gpu.yml</code> against your Day 66 GPU proof (or run a 15-min Colab/Vast.ai confirmation if anything changed) and record exact numbers honestly (never claim GPU speed from a CPU run!).</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> <code>tests/test_smoke.py</code>, <code>tests/test_chaos_failover.py</code>, and saved <code>docs/BENCHMARK_EVIDENCE.md</code> with honest CPU-local + GPU-validated tables.</li>
+<li><strong>Completion Criteria:</strong> <code>make test</code> and <code>make chaos</code> pass 100% deterministically on a fresh <code>docker compose up</code> with real, unedited numbers recorded.</li>
+</ul>
+</section><section class="day-card" data-day="72"><h4 id="day-72-fri-dec-18-p1-portfolio-critical">Day 72 (Fri, Dec 18) <span class="badge badge-p1">P1 — Portfolio-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Client-Grade Documentation, <code>FAILURE_MODES.md</code> &amp; Handover Runbook</li>
+<li><strong>Learning Objective:</strong> Write crisp, business-oriented documentation that lets both a non-technical founder and a senior DevOps engineer evaluate and deploy your kit in under 10 minutes.</li>
+<li><strong>Why I Need It:</strong> Buyers judge your professionalism by your README and runbook before ever replying to your proposal. Documenting real bugs you diagnosed proves authentic hands-on engineering.</li>
+<li><strong>Industry or Client Relevance:</strong> Directly addresses the #1 freelance handover complaint: &quot;The developer got it working once, then disappeared with zero docs or rollback instructions.&quot;</li>
+<li><strong>Prerequisites:</strong> Day 71 green tests and benchmark evidence.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Write <code>README.md</code> leading with: Business Problem Solved → Architecture Diagram → Measured Proof Table (Failover 0% drops, Cache TTFT drop, Auth &amp; Spend Cap) → 3-Step Quickstart → Placeholder slot for tomorrow's Loom video.</li>
+<li>Write <code>docs/FAILURE_MODES.md</code> documenting <strong>3 real container, Nginx SSE buffering, timeout, OOM, or networking bugs</strong> you hit during Days 61–71 (Symptom → Root Cause → Exact Fix → Prevention Check).</li>
+<li>Write <code>docs/CLIENT_RUNBOOK.md</code> covering initial Ubuntu VPS setup, <code>.env</code> secret rotation, container updates, and safe rollback.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> Completed <code>README.md</code>, <code>docs/FAILURE_MODES.md</code>, <code>docs/CLIENT_RUNBOOK.md</code>, and <code>docs/ARCHITECTURE.md</code>.</li>
+<li><strong>Completion Criteria:</strong> A clean fresh clone in a separate temporary directory builds and passes <code>make test</code> by following <em>only</em> your <code>README.md</code> instructions with zero undocumented steps.</li>
+</ul>
+</section><section class="day-card" data-day="73"><h4 id="day-73-sat-dec-19-p1-phase-2-gate">Day 73 (Sat, Dec 19) <span class="badge badge-p1">P1 — Phase 2 Gate</span></h4>
+<ul>
+<li><strong>Topic:</strong> Record 2.5-Minute Loom Demo &amp; Publish Public GitHub Portfolio</li>
+<li><strong>Learning Objective:</strong> Record a crisp, no-fluff technical demonstration video showing live streaming, auth protection, live container-kill failover, Langfuse traces, and spend-cap enforcement, then publish everything live on GitHub.</li>
+<li><strong>Why I Need It:</strong> Embedding a 2–3 minute Loom walkthrough of a working system is the highest-converting differentiator for a zero-review freelancer on Upwork, Contra, and direct outreach.</li>
+<li><strong>Industry or Client Relevance:</strong> Lets busy founders verify in 150 seconds that you actually ship working infrastructure rather than buzzwords.</li>
+<li><strong>Prerequisites:</strong> Day 72 clean repo and fresh-clone test pass.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Rehearse once using the 5-beat script in Section 5.1, then record a crisp <strong>2–2.5 minute Loom</strong> (clean terminal font size, zero background clutter, clear calm voice—re-record at most twice; aim for clarity, not Hollywood polish).</li>
+<li>Push <code>private-llm-gateway-kit</code> publicly to GitHub (double-check <code>git log -p</code> to guarantee <strong>zero</strong> leaked API keys or <code>.env</code> files!), embed the Loom link and a quick screenshot/GIF at the top of <code>README.md</code>, and pin the repository on your GitHub profile.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> Public GitHub repository URL, public Loom video URL, and pinned GitHub profile with crisp bio (&quot;AI Deployment &amp; Infrastructure Engineer — Docker, FastAPI, Ollama/vLLM, LiteLLM, Langfuse&quot;).</li>
+<li><strong>Completion Criteria (Phase 2 Gate):</strong> Opening both your GitHub repo URL and Loom link in an incognito browser shows a clean, secret-free, tested, client-ready production showcase.</li>
+</ul>
+<hr />
+</section><h3 id="phase-3-productize-the-skill-december-20-25-2026-days-74-79">Phase 3: Productize the Skill (December 20–25, 2026 — Days 74–79)</h3>
+<section class="day-card" data-day="74"><h4 id="day-74-sun-dec-20-p0-monetization-critical">Day 74 (Sun, Dec 20) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Define Your Productized Two-Tier Service Offer (Core Stack + 48-Hour Fast-Cash Wedge)</li>
+<li><strong>Learning Objective:</strong> Package your technical capability into two crystal-clear fixed-scope service offers with explicit deliverables, turnaround times, pricing bands, and strict exclusions.</li>
+<li><strong>Why I Need It:</strong> Clients hesitate to hire vague &quot;AI engineers&quot; by the hour; they quickly buy a bounded outcome (&quot;Fix my broken Docker/Ollama/FastAPI setup in 48 hours for $75–$150&quot;).</li>
+<li><strong>Industry or Client Relevance:</strong> Productized fixed-scope offers neutralize zero-review friction and prevent scope creep.</li>
+<li><strong>Prerequisites:</strong> Phase 2 Gate passed (live repo + Loom demo).</li>
+<li><strong>Practical Activity:</strong> Create <code>commercial/SERVICE_OFFERS.md</code> defining:
+<ul>
+<li><strong>Tier 1 (Fast-Cash First-Dollar Wedge — $50–$200 Fixed, 24–48 hrs):</strong> <em>&quot;Docker / Ollama / vLLM / FastAPI AI Stack Fix &amp; Hardening&quot;</em> — Fix broken Compose/CUDA/streaming bugs, lock down exposed ports behind Nginx Bearer auth, add automated smoke test + handover note.</li>
+<li><strong>Tier 2 (Core Starter Build — $250–$600 Fixed, 3–5 days):</strong> <em>&quot;Production Private LLM &amp; Resilient AI Gateway Deployment&quot;</em> — Deploy Ollama or single-GPU vLLM + async FastAPI + LiteLLM multi-provider failover + Redis caching + daily spend cap + Langfuse tracing + Nginx auth + runbook &amp; Loom handover.</li>
+<li><strong>Explicit Exclusions Table:</strong> No React/WordPress UIs, no custom model training, no multi-node K8s, no client cloud-bill liability (client owns accounts/keys).</li>
+</ul>
+</li>
+<li><strong>Expected Output:</strong> <code>commercial/SERVICE_OFFERS.md</code> (1-page client-readable offer sheet you can share as PDF/Notion/GitHub Gist).</li>
+<li><strong>Completion Criteria:</strong> Every offer clearly specifies: Problem Solved, Exact Deliverables, Included vs. Excluded, Delivery Timeline, Tools Used, Client Prerequisites, and Starter Price Range.</li>
+</ul>
+</section><section class="day-card" data-day="75"><h4 id="day-75-mon-dec-21-p0-monetization-critical">Day 75 (Mon, Dec 21) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Client Intake Questionnaire, Lightweight SOW &amp; Honest Scoping Scripts</li>
+<li><strong>Learning Objective:</strong> Build reusable operational templates for scoping a micro-project safely, communicating limitations honestly, and protecting yourself from unpaid scope creep.</li>
+<li><strong>Why I Need It:</strong> Your first client interaction can collapse if you quote blindly without checking their server specs, OS, RAM/VRAM, or payment terms.</li>
+<li><strong>Industry or Client Relevance:</strong> Professional scoping immediately distinguishes reliable independent engineers from chaotic beginners.</li>
+<li><strong>Prerequisites:</strong> Day 74 <code>SERVICE_OFFERS.md</code>.</li>
+<li><strong>Practical Activity:</strong> Write <code>commercial/SCOPING_AND_SOW.md</code> containing:
+<ol>
+<li><strong>6-Question Technical Intake Form</strong> (Host OS &amp; RAM/GPU? CPU vs. NVIDIA? Expected concurrent users? Desired models/APIs? Auth/domain ready? Target deadline?).</li>
+<li><strong>1-Page Plain-English Micro-SOW Template</strong> (Fixed deliverable list, acceptance smoke test definition, 50% upfront / escrow milestone structure, 7-day bug-fix warranty on delivered scope only, client owns infrastructure keys).</li>
+<li><strong>3 Honest Communication Scripts</strong> (declining out-of-scope UI work, disclosing when a client's 8 GB RAM VPS cannot fit a 32B model, and proposing a small paid discovery/fix milestone first).</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> <code>commercial/SCOPING_AND_SOW.md</code>.</li>
+<li><strong>Completion Criteria:</strong> You can take any real Upwork/Reddit post and generate a complete, honest scoping reply + milestone breakdown in under 10 minutes.</li>
+</ul>
+</section><section class="day-card" data-day="76"><h4 id="day-76-tue-dec-22-p0-monetization-critical">Day 76 (Tue, Dec 22) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Pakistan Payment Rails, Cloud Card Setup &amp; Settlement Verification</li>
+<li><strong>Learning Objective:</strong> Verify every financial rail needed to receive legitimate international or local payments cleanly in Pakistan—without getting blindsided by Wise/Fiverr myths or banking mismatches.</li>
+<li><strong>Why I Need It:</strong> You cannot hit Stage 8 (&quot;Payment Received&quot;) if a client wants to pay on Dec 29 and you have no verified IBAN, Upwork payout method, or card for Connects.</li>
+<li><strong>Industry or Client Relevance:</strong> Uses verified late-2026 Pakistan rules (Finance Act 2026 Sec 236Y 0.5%/1%, Upwork $0.99 Direct-to-Bank, Wise-to-PK-IBAN, Elevate Pay, Raast).</li>
+<li><strong>Prerequisites:</strong> CNIC + personal Pakistani bank account + NayaPay account (checked on Day 61).</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Confirm your exact <strong>24-character Pakistani Bank IBAN</strong>, SWIFT/BIC code, and CNIC-matching account title (save in a private offline note for fast client invoicing).</li>
+<li>Verify your <strong>NayaPay Visa card</strong> is enabled for international e-commerce (allocate a strict micro-budget: max $15–$20 for Upwork Connects + $5–$10 cloud GPU testing if needed).</li>
+<li>Verify <strong>Upwork Direct to Local Bank</strong> readiness (and initiate <strong>Elevate Pay</strong> verification early so any multi-week onboarding runs passively in the background for Q1 2027).</li>
+<li>Write a 1-page <code>commercial/PAYMENT_PLAYBOOK_PK.md</code> specifying which rail to offer each buyer type (Upwork Escrow → Direct-to-Bank; Direct Foreign Client → Client Wise-to-PK-IBAN or Contra; Local PK Client → Instant Raast/IBAN).</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> Private verified IBAN/rail checklist + <code>commercial/PAYMENT_PLAYBOOK_PK.md</code>.</li>
+<li><strong>Completion Criteria:</strong> You have at least <strong>two verified, zero-blocker ways</strong> to legally receive &gt;= $1 immediately (one international rail + one instant local Raast/IBAN rail) and a verified NayaPay card for controlled Connects/cloud spend.</li>
+</ul>
+</section><section class="day-card" data-day="77"><h4 id="day-77-wed-dec-23-p0-monetization-critical">Day 77 (Wed, Dec 23) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Launch Zero-Commission Contra Storefront &amp; Focused Upwork Profile</li>
+<li><strong>Learning Objective:</strong> Publish credible, honest, portfolio-first freelancer profiles on <strong>Contra</strong> and <strong>Upwork</strong> anchored by <code>private-llm-gateway-kit</code> and your Loom walkthrough.</li>
+<li><strong>Why I Need It:</strong> Gives every direct lead and marketplace buyer a verified, professional storefront showing focused infrastructure competence rather than generic &quot;I do everything&quot; desperation.</li>
+<li><strong>Industry or Client Relevance:</strong> Contra charges 0% commission and already has Pakistani FastAPI/AI engineers active; Upwork holds the deepest weekly stream of self-hosted LLM and deployment jobs.</li>
+<li><strong>Prerequisites:</strong> Day 73 public GitHub + Loom; Day 74 offers; Day 76 payment readiness.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Publish <strong>Contra</strong> profile: Headline <em>&quot;AI Deployment &amp; Infrastructure Engineer — Docker, FastAPI, Private LLMs (Ollama/vLLM), LiteLLM &amp; Langfuse&quot;</em>, add <code>private-llm-gateway-kit</code> as a portfolio project with Loom link, list your Tier 1 &amp; Tier 2 fixed services.</li>
+<li>Publish/optimize <strong>Upwork</strong> profile (strictly honest—no fake job titles or inflated years! Frame clearly as an AI Systems &amp; Deployment Developer backed by reproducible open-source production kits &amp; automated tests). Complete identity/tax W-8BEN form cleanly so payouts are never frozen.</li>
+<li>Update your <strong>LinkedIn</strong> headline &amp; Featured section with your GitHub repo and Loom demo.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> Live Contra URL, live Upwork URL (W-8BEN completed), updated LinkedIn profile.</li>
+<li><strong>Completion Criteria:</strong> All three profiles are publicly viewable, free of typos/exaggerations, and prominently feature your live GitHub repo + 2.5-minute Loom walkthrough within the first scroll.</li>
+</ul>
+</section><section class="day-card" data-day="78"><h4 id="day-78-thu-dec-24-p0-monetization-critical">Day 78 (Thu, Dec 24) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Proposal Playbook + Soft-Launch Value-First Community Troubleshooting</li>
+<li><strong>Learning Objective:</strong> Build your non-spam diagnostic outreach templates and begin answering real technical deployment problems publicly—seeding warm leads <em>before</em> the Dec 26–31 sprint begins.</li>
+<li><strong>Why I Need It:</strong> Waiting until Dec 26 to send your very first message leaves almost zero time for multi-day reply cycles before January 1. Starting value-first troubleshooting on Dec 24 buys you 48 extra hours of lead momentum.</li>
+<li><strong>Industry or Client Relevance:</strong> Real buyers actively post broken Ollama/vLLM/Docker/FastAPI/ComfyUI threads on Reddit and Discord even during holiday week.</li>
+<li><strong>Prerequisites:</strong> Day 77 live profiles + Day 73 Loom demo.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Finalize 3 short, tailored outreach templates in <code>commercial/PROPOSAL_PLAYBOOK.md</code>: (a) Upwork Sniper Bid (&lt;140 words), (b) Direct Founder/Agency LinkedIn/Email Diagnostic Note (&lt;90 words), (c) Helpful Reddit/Discord Public Fix Reply (zero spam, offer DM only if they want hands-on help).</li>
+<li>Create <code>commercial/LEAD_TRACKER.md</code> (columns: Date, Channel, Client/Handle, Problem, Pitch/Help Sent, Stage 4–8 Status, Next Follow-Up).</li>
+<li>Spend 90 minutes finding <strong>5 real, recent broken deployment threads</strong> across <code>r/LocalLLaMA</code>, <code>r/Ollama</code>, <code>r/selfhosted</code>, <code>r/FastAPI</code>, and LiteLLM/Open WebUI Discords, and post genuinely helpful, accurate technical diagnoses (linking your repo <em>only</em> when directly relevant).</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> <code>commercial/PROPOSAL_PLAYBOOK.md</code>, <code>commercial/LEAD_TRACKER.md</code>, and 5 logged public technical troubleshooting replies.</li>
+<li><strong>Completion Criteria:</strong> At least 5 genuinely helpful technical answers posted with zero spam warnings, plus your tracking spreadsheet ready for Phase 4.</li>
+</ul>
+</section><section class="day-card" data-day="79"><h4 id="day-79-fri-dec-25-p0-p1-phase-3-gate-optional-backup-teaser">Day 79 (Fri, Dec 25) <span class="badge badge-p0">P0/P1 — Phase 3 Gate + Optional Backup Teaser</span></h4>
+<ul>
+<li><strong>Topic:</strong> Full Client Handover Dry-Run + Optional Modal Serverless Micro-Asset (Backup Service Primer)</li>
+<li><strong>Learning Objective:</strong> Rehearse an end-to-end client delivery under time pressure so you can deliver your first paid gig calmly in 24–48 hours—and optionally ship a tiny Modal scale-to-zero vLLM script to unlock Backup Service leads.</li>
+<li><strong>Why I Need It:</strong> Rehearsing deployment on a clean environment exposes hidden assumptions before a paying client ever sees them.</li>
+<li><strong>Industry or Client Relevance:</strong> Proves operational repeatability and optionally widens your Phase 4 target pool to serverless GPU inquiries.</li>
+<li><strong>Prerequisites:</strong> Days 67–78 complete.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li><em>(90m — Mandatory Phase 3 Gate)</em> Spin up a fresh Ubuntu environment (Azure $100 Student VM or fresh WSL2 distro), clone <code>private-llm-gateway-kit</code> from GitHub, configure <code>.env</code> from scratch, run <code>make up &amp;&amp; make test &amp;&amp; make chaos</code>, and record the exact minutes elapsed + any hiccup fixed in <code>docs/CLIENT_RUNBOOK.md</code>.</li>
+<li><em>(90m — Optional Backup Primer, ONLY if Primary dry-run passed cleanly)</em> Verify Modal Starter ($0.50 card check via NayaPay + <strong>immediately set $30 hard spending cap</strong>!) and deploy <code>modal-vllm-zero-idle-starter</code> (Section 5.2) logging cold vs. warm latency and <code>$0</code> idle billing.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> Timed clean-room dry-run log (<code>commercial/dryrun-day79.md</code>), updated runbook, and (optional) <code>modal-vllm-zero-idle-starter</code> repo/gist.</li>
+<li><strong>Completion Criteria (Phase 3 Gate):</strong> Clean-room deploy + full test suite passes in <strong>&lt; 45 minutes</strong>; Contra, Upwork, payment rails, offers, SOW, and lead tracker are 100% live and verified.</li>
+</ul>
+<hr />
+</section><h3 id="phase-4-client-acquisition-paid-delivery-december-26-31-2026-days-80-85">Phase 4: Client Acquisition &amp; Paid Delivery (December 26–31, 2026 — Days 80–85)</h3>
+<aside class="callout callout-important"><strong>IMPORTANT</strong><br><strong>Phase 4 Operating Rule:</strong> Every single day from Dec 26 to Dec 31 must prioritize <strong>Stage 4 → Stage 8 revenue actions</strong> (diagnosing real buyer problems, sending tailored proposals, jumping on scoping chats, delivering paid micro-work, and requesting payment). Do <strong>not</strong> hide behind &quot;refactoring code&quot; or &quot;learning one more tool&quot; during Phase 4!</aside>
+<section class="day-card" data-day="80"><h4 id="day-80-sat-dec-26-p0-monetization-critical">Day 80 (Sat, Dec 26) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Acquisition Blitz 1 — Non-Holiday Markets (Pakistani/MENA/APAC Agencies &amp; Live Technical Communities)</li>
+<li><strong>Learning Objective:</strong> Execute your first focused direct-outreach wave targeting builders and agencies who are actively working during Western Christmas week and can settle fast.</li>
+<li><strong>Why I Need It:</strong> Maximizes your realistic probability of landing AND clearing &gt;= $1 before Jan 1 by bypassing the US/EU holiday slowdown and 9-day Upwork clearing lag.</li>
+<li><strong>Industry or Client Relevance:</strong> Pakistani software houses, UAE/MENA agencies, and indie AI builders actively ship AI integrations in late December and value reliable Docker/FastAPI/LLM gateway help.</li>
+<li><strong>Prerequisites:</strong> Phase 3 Gate passed (Day 79).</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Identify <strong>10 small AI/software agencies or indie SaaS founders</strong> (Pakistan, UAE, APAC, or active indie builders on LinkedIn/X) building chatbots, RAG, or LLM apps. Send <strong>10 hyper-personalized, short diagnostic messages</strong> offering your <strong>$50–$150 48-hour Docker/LLM Gateway Fix or Setup</strong> with your Loom link (zero copy-paste spam—mention one real detail from their product/post).</li>
+<li>Post <strong>3–5 helpful public troubleshooting fixes</strong> on Reddit (<code>r/LocalLLaMA</code>, <code>r/Ollama</code>, <code>r/selfhosted</code>, <code>r/comfyui</code>) and AI builder Discords; follow up politely on any Day 78 threads.</li>
+<li>Publish one crisp technical LinkedIn post (<em>&quot;Why exposed Ollama/FastAPI prototypes crash in production—and how I built a single-command Docker gateway with automatic Groq/Gemini failover, Redis caching &amp; Langfuse tracing&quot;</em>) embedding your Loom demo.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> 10 logged personalized outreach notes, 3–5 community fixes, 1 published LinkedIn technical post, updated <code>LEAD_TRACKER.md</code>.</li>
+<li><strong>Completion Criteria:</strong> &gt;= 13 total high-quality, non-spam touchpoints sent and logged before day's end.</li>
+</ul>
+</section><section class="day-card" data-day="81"><h4 id="day-81-sun-dec-27-p0-monetization-critical">Day 81 (Sun, Dec 27) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Acquisition Blitz 2 — Sniper Upwork Bidding &amp; Warm-Lead Follow-Up</li>
+<li><strong>Learning Objective:</strong> Execute disciplined sniper bidding on Upwork without burning Connects, while actively converting any responses from Days 78–80 into scoped micro-project calls.</li>
+<li><strong>Why I Need It:</strong> Upwork holds active verified buyers posting Ollama, vLLM, FastAPI, Docker, and LiteLLM specs even between Christmas and New Year.</li>
+<li><strong>Industry or Client Relevance:</strong> Directly practices real marketplace qualification, technical diagnosis under pressure, and risk-reversed fixed-milestone pitching.</li>
+<li><strong>Prerequisites:</strong> Verified Upwork profile + hard $15–$20 Dec Connects budget + Day 78 Proposal Playbook.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Run 3 timed Upwork feed sweeps (morning, afternoon, late evening PKT to catch US/EU/UAE posts within &lt;6 hours) filtering strictly for: <strong>Payment Verified + &lt;15 proposals + keywords (<code>ollama</code>, <code>vllm</code>, <code>litellm</code>, <code>langfuse</code>, <code>open webui</code>, <code>fastapi llm</code>, <code>docker ai</code>, <code>runpod</code>, <code>modal</code>)</strong>.</li>
+<li>Send <strong>3–5 sniper proposals</strong> (only if listings pass all 4 filters! Never force bad bids just to hit a quota). Every proposal opens with a 2-sentence architectural diagnosis, includes your Loom link, and offers a low-risk <strong>$50–$150 initial milestone</strong>.</li>
+<li>Send <strong>5 more targeted direct pitches</strong> to agencies/founders and reply within &lt;30 minutes to every incoming reply from Day 80.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> 3–5 qualifying Upwork sniper bids + 5 direct pitches logged in <code>LEAD_TRACKER.md</code>, with exact Connects spent recorded.</li>
+<li><strong>Completion Criteria:</strong> Total Connects spent stays &lt;= $15–$20 cap; zero boosted bids; 100% of warm replies answered within 1 hour.</li>
+</ul>
+</section><section class="day-card" data-day="82"><h4 id="day-82-mon-dec-28-p0-monetization-critical">Day 82 (Mon, Dec 28) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Scoping Conversations, Micro-Milestone Negotiation &amp; Locking In a Paid Agreement</li>
+<li><strong>Learning Objective:</strong> Convert warm technical responses into a written, fixed-scope paid micro-agreement ($25–$250) with clear acceptance criteria and a fast-clearing payment rail.</li>
+<li><strong>Why I Need It:</strong> Dec 28 is the critical cutoff to start a 24–48 hour paid delivery so you can hand it over on Dec 29–30 and have payment received by Dec 31 / Jan 1!</li>
+<li><strong>Industry or Client Relevance:</strong> Real client negotiation—aligning expectations, refusing unsafe scope, and agreeing on verifiable &quot;done&quot; conditions before writing code.</li>
+<li><strong>Prerequisites:</strong> Active Stage 4–5 outreach pipeline from Days 78–81.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Follow up politely (1 short message, zero pushiness) with every non-responder from Dec 24–26 who viewed your profile/Loom or engaged publicly.</li>
+<li>For every Stage 5 lead: run your 6-Question Intake Form (Day 75), state technical limitations honestly, propose a crisp <strong>24–48 hour fixed micro-project</strong> (e.g., fix their Docker Compose stack, configure Nginx auth + LiteLLM fallback, or set up private Ollama + FastAPI wrapper), and send your 1-page Micro-SOW.</li>
+<li><strong>Payment Rail Lock:</strong> For direct clients, confirm <strong>Wise-to-PK-IBAN</strong> or <strong>local Raast/IBAN</strong> (50% upfront or upon verified live demo); for Upwork/Contra, ensure the <strong>milestone is funded in escrow</strong> before starting work!</li>
+<li>If zero leads have reached Stage 5 by midday Dec 28, pivot hard to <strong>5 urgent micro-fix offers</strong> on active Reddit/Discord/local Pakistani tech groups (<em>&quot;I will fix your broken Docker/Ollama/FastAPI/Python AI script today for $25–$50—pay only once the smoke test passes&quot;</em>).</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> Signed/funded micro-project agreement (Stage 6) OR updated active pipeline with &gt;= 25 cumulative personalized pitches logged.</li>
+<li><strong>Completion Criteria:</strong> At least one active scoping thread negotiated cleanly using your SOW/honest-boundary standards, with zero unpaid speculative builds.</li>
+</ul>
+</section><section class="day-card" data-day="83"><h4 id="day-83-tue-dec-29-p0-monetization-critical">Day 83 (Tue, Dec 29) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Paid Micro-Project Execution — Build, Secure &amp; Verify Client Deliverable</li>
+<li><strong>Learning Objective:</strong> Execute your won paid micro-project to production hygiene standards—or, if still converting warm leads, deliver high-trust 90-second custom diagnostic Loom audits to your top 3 prospects while continuing sniper outreach.</li>
+<li><strong>Why I Need It:</strong> Clean, fast, bug-free first delivery earns your first review, testimonial, and repeat business—far more valuable than the dollar amount itself.</li>
+<li><strong>Industry or Client Relevance:</strong> Real production client delivery under a real deadline.</li>
+<li><strong>Prerequisites:</strong> Stage 6 funded/confirmed agreement (or active Stage 5 leads).</li>
+<li><strong>Practical Activity:</strong>
+<ul>
+<li><strong>If Stage 6 Won (Top Priority):</strong> Clone/inspect client setup on a clean branch; implement the exact agreed fix/deployment; run <code>pytest</code>/curl smoke tests verifying auth, streaming, failover, and restart resilience; audit for zero leaked keys or open debug ports; prepare concise handover notes.</li>
+<li><strong>If Still in Stage 4–5:</strong> Send 5 more sniper pitches + record 2–3 ultra-short (60–90 sec) personalized diagnostic Looms addressing specific live public job specs or founder problems—never doing full free work, only demonstrating clear root-cause diagnosis.</li>
+</ul>
+</li>
+<li><strong>Expected Output:</strong> Tested client deliverable ready for handover (or 3 custom diagnostic outreach assets + updated <code>LEAD_TRACKER.md</code>).</li>
+<li><strong>Completion Criteria:</strong> Client solution passes every agreed acceptance criterion on a clean restart with zero security regressions; client receives a crisp end-of-day progress update.</li>
+</ul>
+</section><section class="day-card" data-day="84"><h4 id="day-84-wed-dec-30-p0-monetization-critical">Day 84 (Wed, Dec 30) <span class="badge badge-p0">P0 — Monetization-Critical</span></h4>
+<ul>
+<li><strong>Topic:</strong> Client Handover, Walkthrough Video &amp; Professional Payment Request</li>
+<li><strong>Learning Objective:</strong> Deliver the finished work cleanly with a short handover walkthrough, confirm client approval, and professionally request milestone release / invoice settlement.</li>
+<li><strong>Why I Need It:</strong> Smooth handover and clear, confident payment requests close Stage 7 → Stage 8 cleanly and earn glowing reviews.</li>
+<li><strong>Industry or Client Relevance:</strong> Professional engineering delivery &amp; invoicing workflow.</li>
+<li><strong>Prerequisites:</strong> Day 83 verified deliverable.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Deliver the client's repository/PR/deployment along with a <strong>2-minute custom Loom handover</strong> showing: what was fixed/built, how to run smoke tests, how to rotate keys, and how to roll back safely.</li>
+<li>Once the client confirms acceptance:
+<ul>
+<li><strong>Upwork/Contra:</strong> Submit work formally through the milestone button and politely ask them to approve &amp; release.</li>
+<li><strong>Direct International / Local Client:</strong> Send a crisp 1-page PDF/text invoice showing deliverable summary, agreed amount, and your verified <strong>PK IBAN / Raast details</strong>, requesting settlement before Dec 31.</li>
+</ul>
+</li>
+<li>Ask honestly: <em>&quot;If this saved you time, a short 2-sentence testimonial I can quote (or a platform review) would mean a lot.&quot;</em></li>
+<li>Continue 3–5 sniper bids for January pipeline momentum so you never go dry after Project #1.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> Delivered handover package, client acceptance confirmation (Stage 7), and formal payment/milestone release request sent.</li>
+<li><strong>Completion Criteria:</strong> Work formally approved by client and payment initiated—or active warm pipeline ready to close on Dec 31 / early January.</li>
+</ul>
+</section><section class="day-card" data-day="85"><h4 id="day-85-thu-dec-31-p0-year-end-first-dollar-audit-jan-1-gate">Day 85 (Thu, Dec 31) <span class="badge badge-p0">P0 — Year-End First-Dollar Audit &amp; Jan 1 Gate</span></h4>
+<ul>
+<li><strong>Topic:</strong> First-Dollar Settlement Verification, Honest Retrospective &amp; January Launch Lock-In</li>
+<li><strong>Learning Objective:</strong> Audit your exact position across all 8 Funnel Stages with zero self-deception, verify actual received funds, extract concrete lessons, and lock in Day 86 (Jan 1) execution.</li>
+<li><strong>Why I Need It:</strong> Prevents false optimism or discouragement. Whether you hit Stage 8 today or have a funded Stage 6–7 escrow clearing in Week 1 of January, honest data tells you exactly what to adjust on Jan 1.</li>
+<li><strong>Industry or Client Relevance:</strong> Real founder/freelancer pipeline discipline.</li>
+<li><strong>Prerequisites:</strong> Days 61–84 completed.</li>
+<li><strong>Practical Activity:</strong>
+<ol>
+<li>Reconcile <code>FIRST_DOLLAR_PROGRESS_TRACKER.md</code> across all 8 stages:
+<ul>
+<li><strong>Outcome A (Stage 8 Achieved — &gt;= $1 Received):</strong> Archive payment proof/receipt (and bank PRC if international!), record exact channel &amp; winning pitch in <code>commercial/RETROSPECTIVE_DEC2026.md</code>, and raise starter target to $150–$600 for January.</li>
+<li><strong>Outcome B (Stage 6–7 Achieved — Funded Escrow / Pending Clearing):</strong> Record exact expected settlement date (e.g., Jan 5–9), celebrate real commercial traction without mislabeling pending funds as cleared, and stay focused on delivery.</li>
+<li><strong>Outcome C (Stage 4–5 Only — Zero Paid Close Yet):</strong> Run a ruthless bottleneck audit (Low reply rate &lt;10% → sharpen opening diagnosis &amp; Loom thumbnail; Replies but no close → lower initial wedge milestone to $50–$100 &amp; tighten scoping speed; Low leads → immediately activate Backup Service Serverless GPU build on Jan 1!).</li>
+</ul>
+</li>
+<li>Prepare your workspace for <strong>Day 86 (Jan 1, 2027)</strong>: confirm Modal Starter ($30/mo credit) + RunPod ($10 deposit) readiness.</li>
+</ol>
+</li>
+<li><strong>Expected Output:</strong> Completed <code>commercial/RETROSPECTIVE_DEC2026.md</code>, reconciled <code>FIRST_DOLLAR_PROGRESS_TRACKER.md</code>, and locked Day 86 kickoff plan.</li>
+<li><strong>Completion Criteria (Dec 31 Sprint Gate):</strong> Complete, truthful 8-stage funnel report finalized; zero active unpaid cloud GPUs running; ready to start Day 86 on Jan 1 without losing a single day of momentum.</li>
+</ul>
+<hr />
+</section><h2 id="7-deliverables-6-8-revised-curriculum-continuation-january-march-2027-roadmap-days-86-175">7. Deliverables 6 &amp; 8: Revised Curriculum Continuation &amp; January–March 2027 Roadmap (Days 86–175)</h2>
+<p>Starting <strong>January 1, 2027 (Day 86)</strong>, your curriculum compounds your commercial momentum while <strong>systematically absorbing every valuable remaining competency from your original Track 1 (Days 61–112)</strong>—re-sequenced so every technical module either expands your billable services or directly prepares you for Path B retainers and Summer 2027 MLOps / Model Deployment roles.</p>
+<h3 id="priority-balance-shift-across-q1-2027">Priority Balance Shift Across Q1 2027</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Month (2027)</th>
+<th>Days</th>
+<th>Commercial / Portfolio / Inference Split</th>
+<th>Commercial Objective</th>
+<th>Original V1 Track 1 Modules Absorbed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>January</strong></td>
+<td><strong>Days 86–116</strong></td>
+<td><strong>60% Commercial Skills &amp; Delivery / 30% Acquisition &amp; Serverless Portfolio / 10% Inference Continuity</strong></td>
+<td>Launch <strong>Backup Service (Serverless GPU APIs on Modal &amp; RunPod)</strong> + close 1–2 starter contracts ($150–$600) + first verified reviews</td>
+<td>Original Days 61–63 (Grafana/PromQL &amp; slow-request log correlation) embedded in real gateways</td>
+</tr>
+<tr>
+<td><strong>February</strong></td>
+<td><strong>Days 117–144</strong></td>
+<td><strong>50% Client Delivery &amp; Path B Positioning / 20% Benchmark Authority / 30% Inference Systems</strong></td>
+<td>Ship <strong>Empirical vLLM vs. SGLang vs. Ollama Benchmark &amp; FinOps Audit</strong> (Project 3) + convert starter clients into optimization/retainer work</td>
+<td>Original Days 71–91 (Batching/scheduling flags, backpressure, fault injection, post-mortems, capacity &amp; token-cost modeling)</td>
+</tr>
+<tr>
+<td><strong>March</strong></td>
+<td><strong>Days 145–175</strong></td>
+<td><strong>40% Higher-Margin Delivery ($25–$40/hr) / 20% Internship &amp; Compliance / 40% Quantization &amp; Eval Systems</strong></td>
+<td>Ship <strong>Automated Quantization &amp; Model Migration Eval CI Gate</strong> (Project 4 on free Kaggle Dual T4s) + raise rate floor + apply for Summer 2027 PK/remote internships</td>
+<td>Original Days 64–70 (Quantization math, AWQ/FP8/GGUF comparison, quality regression &amp; Pareto frontier) + Days 92–112 (replaced by 4 commercial repos + application packet)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="month-1-january-2027-serverless-gpu-expansion-consistent-paid-delivery-days-86-116">Month 1: January 2027 — Serverless GPU Expansion &amp; Consistent Paid Delivery (Days 86–116)</h3>
+<h4 id="week-13-days-86-92-jan-1-7-modal-serverless-gpu-deployment-p0-p1">Week 13 (Days 86–92 | Jan 1–7) — Modal Serverless GPU Deployment <span class="badge badge-p0">P0/P1</span></h4>
+<p><em>Every day below maintains the 9-field execution discipline; compressed into structured daily build cards.</em></p>
+<ul>
+<li><strong>Day 86 (Jan 1) <span class="badge badge-p0">P0</span> — Modal SDK Setup, Volumes &amp; Spending Guardrails:</strong>
+<ul>
+<li><em>Objective:</em> Configure Modal Starter ($30/mo credit, $30 hard cap), create a persistent Modal Volume, and cache a Hugging Face model (<code>Qwen/Qwen2.5-3B-Instruct</code> or <code>7B-AWQ</code>) without re-downloading on cold boot.</li>
+<li><em>Why / Client Relevance:</em> Eliminates 40–90s weight download delays on scale-to-zero GPUs.</li>
+<li><em>Prereqs:</em> Day 66 vLLM basics + NayaPay card verified ($0.50 check).</li>
+<li><em>Activity → Output → Criteria:</em> Run <code>modal setup</code>, write <code>modal_volume_download.py</code>, verify cached files in Modal dashboard; Criteria: model weights persist in Modal Volume and billing cap is locked at $30.</li>
+</ul>
+</li>
+<li><strong>Day 87 (Jan 2) <span class="badge badge-p0">P0</span> — Scale-to-Zero vLLM Endpoint on Modal (<code>@app.function</code>):</strong>
+<ul>
+<li><em>Objective:</em> Deploy an OpenAI-compatible vLLM endpoint on a Modal T4/L4 GPU that scales to zero after 60s idle.</li>
+<li><em>Why / Client Relevance:</em> Directly solves the #1 SaaS complaint: paying $1,000–$5,000/mo for 23%-utilized always-on GPUs.</li>
+<li><em>Prereqs:</em> Day 86 Modal Volume + Day 66 vLLM launch flags.</li>
+<li><em>Activity → Output → Criteria:</em> Ship <code>modal_vllm_server.py</code> + <code>test_modal_vllm.py</code>; Criteria: endpoint serves valid SSE tokens, scales down to 0 containers after idle window, and confirms $0 idle spend in Modal logs.</li>
+</ul>
+</li>
+<li><strong>Day 88 (Jan 3) <span class="badge badge-p1">P1</span> — Cold-Start Phase Profiling &amp; Memory Snapshots on Modal:</strong>
+<ul>
+<li><em>Objective:</em> Instrument exact seconds across cold-start phases (container boot → imports → weight load → CUDA warmup → first token) and compare before vs. after Modal Memory Snapshots / volume tuning.</li>
+<li><em>Why / Client Relevance:</em> Gives concrete before/after cold-start reduction tables clients pay for.</li>
+<li><em>Prereqs:</em> Day 87 live Modal vLLM server.</li>
+<li><em>Activity → Output → Criteria:</em> Write <code>bench_cold_start.py</code> and save <code>docs/modal-coldstart-table.md</code>; Criteria: 3 cold-start trials before and after optimization logged honestly with per-1,000-request cost estimate.</li>
+</ul>
+</li>
+<li><strong>Day 89 (Jan 4) <span class="badge badge-p0">P0</span> — Async FastAPI Client Gateway &amp; Webhook Pattern for Serverless GPUs:</strong>
+<ul>
+<li><em>Objective:</em> Build a lightweight FastAPI client proxy that calls serverless GPU endpoints asynchronously (<code>httpx</code>), handles cold-start timeouts cleanly, and exposes polling/webhook status.</li>
+<li><em>Why / Client Relevance:</em> Client web apps time out on 30-second cold starts unless wrapped in async job submission/polling.</li>
+<li><em>Prereqs:</em> Day 68 FastAPI gateway + Day 87 Modal endpoint.</li>
+<li><em>Activity → Output → Criteria:</em> Ship <code>client_proxy/app.py</code> + <code>tests/test_async_jobs.py</code>; Criteria: cold-start request returns job ID immediately, polls to completion cleanly, and retries transient 503s with bounded backoff.</li>
+</ul>
+</li>
+<li><strong>Day 90 (Jan 5) <span class="badge badge-p0">P0</span> — RunPod Serverless Architecture &amp; Slim Custom Dockerfile (vLLM / ComfyUI):</strong>
+<ul>
+<li><em>Objective:</em> Fund $10 on RunPod (or start with RunPod CLI/Docker local build), understand <code>runpod/worker-comfyui</code> and vLLM serverless handlers, and slim a custom Dockerfile using multi-stage builds + <code>.dockerignore</code>.</li>
+<li><em>Why / Client Relevance:</em> Low-competition freelance niche on Upwork and <code>r/comfyui</code> ($100 quick tweaks to $1,500+ full pipelines).</li>
+<li><em>Prereqs:</em> Days 10–13 Docker + Day 65 image hygiene.</li>
+<li><em>Activity → Output → Criteria:</em> Build <code>runpod/Dockerfile</code> + handler script, verify image size reduction vs. naive build; Criteria: slim image builds cleanly and passes local handler unit test.</li>
+</ul>
+</li>
+<li><strong>Day 91 (Jan 6) <span class="badge badge-p0">P0</span> — RunPod Network Volumes, Flashboot &amp; Cloudflare R2 / S3 Output Upload:</strong>
+<ul>
+<li><em>Objective:</em> Mount a RunPod Network Volume with symlinked model weights, enable Flashboot, invoke <code>/run</code> asynchronously, and upload generated output assets (or structured inference outputs) to Cloudflare R2 free tier / S3.</li>
+<li><em>Why / Client Relevance:</em> Returning large media/JSON payloads directly over HTTP fails in production; S3/R2 signed URLs are the standard freelance deliverable.</li>
+<li><em>Prereqs:</em> Day 90 RunPod Dockerfile + free Cloudflare R2 account.</li>
+<li><em>Activity → Output → Criteria:</em> Deploy live RunPod Serverless test endpoint (~$1–$2 test spend), run <code>test_runpod_async.py</code>, verify asset uploaded to R2 + endpoint scaled to 0; Criteria: end-to-end <code>/run</code> → <code>/status</code> → R2 URL succeeds with zero idle workers left active.</li>
+</ul>
+</li>
+<li><strong>Day 92 (Jan 7) <span class="badge badge-p0">P0</span> — Ephemeral Batch GPU Auto-Shutdown Script (Vast.ai / RunPod API):</strong>
+<ul>
+<li><em>Objective:</em> Write a Python CLI script that provisions an ephemeral Vast.ai or RunPod pod via API, runs a batch inference queue, uploads outputs to R2/S3, and <strong>auto-terminates the pod</strong> in a <code>try/finally</code> block (with safety timeout!).</li>
+<li><em>Why / Client Relevance:</em> Directly matches active Upwork listings (&quot;Connect to GPU, run batch queue, auto-shutdown for zero idle spend&quot;).</li>
+<li><em>Prereqs:</em> Day 91 R2 upload + Days 1–4 Python error/lifecycle hygiene.</li>
+<li><em>Activity → Output → Criteria:</em> Ship <code>batch_runner/ephemeral_gpu.py</code> + dry-run/live test log; Criteria: simulated error inside batch loop still triggers guaranteed pod destruction in <code>finally</code>.</li>
+</ul>
+</li>
+</ul>
+<h4 id="week-14-days-93-99-jan-8-14-publish-portfolio-project-2-serverless-gpu-kit-client-outreach-p0-p1-p2">Week 14 (Days 93–99 | Jan 8–14) — Publish Portfolio Project 2 (Serverless GPU Kit) &amp; Client Outreach <span class="badge badge-p0">P0/P1/P2</span></h4>
+<ul>
+<li><strong>Days 93–95 (Jan 8–10) <span class="badge badge-p1">P1</span>:</strong> Assemble <strong>Portfolio Project 2 (<code>serverless-gpu-inference-kit</code>)</strong> with <code>/modal</code>, <code>/runpod</code>, <code>/batch_runner</code>, before/after cold-start timing table, per-1,000-request unit economics, <code>pytest</code> smoke tests, and <code>FAILURE_MODES.md</code>.</li>
+<li><strong>Day 96 (Jan 11) <span class="badge badge-p1">P1</span>:</strong> Record <strong>2-minute Loom Demo #2</strong> showing live Modal + RunPod scale <code>0 → active → 0</code> with zero idle GPU spend; publish publicly on GitHub and add to Contra, Upwork, and LinkedIn.</li>
+<li><strong>Days 97–98 (Jan 12–13) <span class="badge badge-p2">P2 — 10% Inference Continuity, Absorbing V1 Days 61–63</span>:</strong> Add Grafana dashboard JSON + 5 PromQL queries (request rate, error ratio, active requests, p95 TTFT, p95 ITL) and a documented slow-request log correlation drill to <code>private-llm-gateway-kit</code>.</li>
+<li><strong>Day 99 (Jan 14) <span class="badge badge-p0">P0 — Week 14 Gate</span>:</strong> Update Upwork &amp; Contra profiles with <strong>both</strong> services (Private LLM/AI Gateways + Serverless Cloud GPU APIs). Audit pipeline: every client message answered, Loom #1 &amp; #2 linked cleanly.</li>
+</ul>
+<h4 id="weeks-15-16-days-100-116-jan-15-31-full-throttle-dual-service-client-acquisition-first-starter-contracts-p0">Weeks 15–16 (Days 100–116 | Jan 15–31) — Full-Throttle Dual-Service Client Acquisition &amp; First Starter Contracts <span class="badge badge-p0">P0</span></h4>
+<ul>
+<li><strong>Daily Operating Rhythm (Jan 15–31):</strong>
+<ul>
+<li><strong>90 min/day — Client Acquisition:</strong> 8–12 sniper Upwork bids/month (hard $20–$30/mo Connects cap, never boost, strict 4-filter gate), daily helpful answers in <code>r/comfyui</code>, <code>r/LocalLLaMA</code>, <code>r/Ollama</code>, and <code>r/mlops</code>, 5 tailored agency/startup outreach notes/week, and 1 technical LinkedIn breakdown post/week.</li>
+<li><strong>90–150 min/day — Paid Client Delivery (Top Priority once won!)</strong> OR <strong>Controlled Productized Skill Hardening</strong> (building reusable starter templates for Open WebUI + RAG document ingestion or ComfyUI API wrappers based on the <em>exact</em> patterns appearing in real client job posts).</li>
+</ul>
+</li>
+<li><strong>January 31 Commercial Gate:</strong> Target <strong>1–2 completed paid starter contracts ($150–$600 fixed or $20–$30/hr)</strong>, <strong>first verified client review/testimonial</strong>, and <strong>100% cleared payment proof</strong> in your Pakistani bank account.</li>
+</ul>
+<hr />
+<h3 id="month-2-february-2027-empirical-benchmarking-sglang-path-b-authority-days-117-144">Month 2: February 2027 — Empirical Benchmarking, SGLang &amp; Path B Authority (Days 117–144)</h3>
+<p><em>Directly absorbs Original V1 Track 1 Days 71–91 (Batching, Scheduling, Backpressure, Fault Injection, Post-Mortems, Capacity &amp; Token Economics) while building <strong>Portfolio Project 3</strong> to unlock higher-margin Path B consulting.</em></p>
+<h4 id="weeks-17-18-days-117-130-feb-1-14-vllm-vs-sglang-vs-ollama-empirical-benchmark-scheduling-tuning-p2-p1">Weeks 17–18 (Days 117–130 | Feb 1–14) — vLLM vs. SGLang vs. Ollama Empirical Benchmark &amp; Scheduling Tuning <span class="badge badge-p2">P2/P1</span></h4>
+<ul>
+<li><strong>Days 117–120 (Feb 1–4) <span class="badge badge-p2">P2</span>:</strong> Deploy <strong>SGLang</strong> alongside <strong>vLLM (V1)</strong> and <strong>Ollama</strong> on an identical rented 24 GB cloud GPU (Vast.ai RTX 4090 at ~$0.47/hr or RunPod L4 at ~$0.69/hr; total February compute budget <strong>~$4–$5</strong>). Practice tuning <code>--max-num-seqs</code>, <code>--max-num-batched-tokens</code>, <code>--enable-prefix-caching</code>, <code>--max-model-len</code>, and SGLang state-cache sizing <em>(absorbs V1 Days 71–72)</em>.</li>
+<li><strong>Days 121–125 (Feb 5–9) <span class="badge badge-p2">P2/P1</span>:</strong> Run reproducible <strong>GuideLLM</strong> and <code>vllm bench serve</code> concurrency sweeps (<code>c = 1, 4, 16, 32, 64</code>) on <code>Qwen3 8B</code> / <code>Llama 3.1 8B</code> across short-chat and long-prompt RAG workloads; measure joint SLA goodput (max RPS holding <code>TTFT p99 &lt; 500ms</code> AND <code>ITL p99 &lt; 50ms</code>), queue wait vs. execution time, and saturation knees <em>(absorbs V1 Days 73–76)</em>.</li>
+<li><strong>Days 126–128 (Feb 10–12) <span class="badge badge-p2">P2/P1</span>:</strong> Build an honest <strong>API-vs-Self-Hosting Break-Even Model</strong> plotting effective <code>$/1M tokens</code> across 10%–100% GPU utilization (proving why 23% utilization loses to hosted APIs while &gt;60% or high-volume batch wins) <em>(absorbs V1 Days 89–90)</em>.</li>
+<li><strong>Days 129–130 (Feb 13–14) <span class="badge badge-p1">P1</span>:</strong> Publish <strong>Portfolio Project 3 (<code>llm-inference-benchmark-finops</code>)</strong> with PNG Pareto charts (Throughput vs. TTFT p99; Utilization vs. <code>$/1M tokens</code>), pinned engine Docker tags, raw JSON logs, and a 1-command reproduction script. Cross-post an engineering write-up on <strong>LinkedIn and Dev.to/Medium</strong> to drive inbound Path B leads.</li>
+</ul>
+<h4 id="weeks-19-20-days-131-144-feb-15-28-fault-injection-runbooks-paid-delivery-p0-p2">Weeks 19–20 (Days 131–144 | Feb 15–28) — Fault Injection, Runbooks &amp; Paid Delivery <span class="badge badge-p0">P0/P2</span></h4>
+<ul>
+<li><strong>Days 131–136 (Feb 15–20) <span class="badge badge-p2">P2</span>:</strong> Run controlled fault-injection drills on your vLLM/FastAPI gateway (CUDA OOM injection, worker crash &amp; auto-restart, upstream network delay &amp; client disconnect, disk/cache exhaustion) and write <strong>3 crisp production post-mortems</strong> + startup/liveness/readiness probes <em>(absorbs V1 Days 78–88)</em>.</li>
+<li><strong>Days 137–144 (Feb 21–28) <span class="badge badge-p0">P0</span>:</strong> Deliver active Path A client contracts; pitch existing clients and warm leads on <strong>Ollama-to-vLLM migration</strong> or <strong>LiteLLM + Langfuse cost/latency audits</strong> using your newly published Project 3 charts.</li>
+</ul>
+<hr />
+<h3 id="month-3-march-2027-quantization-eval-ci-gate-rate-raise-summer-internship-pipeline-days-145-175">Month 3: March 2027 — Quantization Eval CI Gate, Rate Raise &amp; Summer Internship Pipeline (Days 145–175)</h3>
+<p><em>Directly absorbs Original V1 Track 1 Days 64–70 (Quantization &amp; Pareto Quality Gates) + transforms Days 92–112 into a commercial-grade 4-repo application packet.</em></p>
+<h4 id="weeks-21-22-days-145-158-mar-1-14-quantization-accuracy-automated-eval-ci-gate-on-free-kaggle-dual-t4s-p2-p1">Weeks 21–22 (Days 145–158 | Mar 1–14) — Quantization Accuracy &amp; Automated Eval CI Gate on Free Kaggle Dual T4s <span class="badge badge-p2">P2/P1</span></h4>
+<ul>
+<li><strong>Days 145–148 (Mar 1–4) <span class="badge badge-p2">P2</span>:</strong> Quantization mechanics &amp; applied deployment on <strong>Kaggle Free Dual T4 (30 hrs/wk, 32 GB VRAM, $0 compute)</strong>: compare BF16/FP16 baseline vs. <strong>AWQ INT4</strong> and <strong>GGUF Q4_K_M / Q8_0</strong> (<code>llama.cpp</code> CLI + vLLM), verifying Hopper FP8 vs. Ampere INT4 hardware compatibility rules <em>(absorbs V1 Days 64–66)</em>.</li>
+<li><strong>Days 149–153 (Mar 5–9) <span class="badge badge-p2">P2/P1</span>:</strong> Build a <strong>60-case golden evaluation suite</strong> (structured JSON extraction, multi-step numerical reasoning, refusal/edge inputs) using deterministic Pydantic validators + calibrated LLM-as-judge (zero train/test leakage, repeated-run variance) and measure actual INT4 accuracy regression vs. VRAM/cost savings <em>(absorbs V1 Days 67–69)</em>.</li>
+<li><strong>Days 154–158 (Mar 10–14) <span class="badge badge-p1">P1</span>:</strong> Wire the evaluation harness into a <strong>GitHub Actions CI PR gate</strong> that automatically blocks a degraded 4-bit candidate while approving a compliant config; write a 2-page executive decision memo (<code>MIGRATION_REPORT.md</code>) and publish <strong>Portfolio Project 4 (<code>quantization-eval-ci-gate</code>)</strong>.</li>
+</ul>
+<h4 id="weeks-23-24-days-159-175-mar-15-31-path-b-rate-step-up-pakistan-tax-formalization-summer-2027-internship-applications-p0-p2">Weeks 23–24 (Days 159–175 | Mar 15–31) — Path B Rate Step-Up, Pakistan Tax Formalization &amp; Summer 2027 Internship Applications <span class="badge badge-p0">P0/P2</span></h4>
+<ul>
+<li><strong>Days 159–164 (Mar 15–20) <span class="badge badge-p0">P0</span>:</strong> Add Projects 3 &amp; 4 plus client testimonials to Upwork, Contra, and LinkedIn. <strong>Raise your floor rate to $25–$40/hr (or $800–$2,000 fixed audits)</strong> for LiteLLM/Langfuse stacks, vLLM migrations, and eval harnesses.</li>
+<li><strong>Days 165–169 (Mar 21–25) <span class="badge badge-p0">P0</span>:</strong> Once recurring USD inflows are active: register <strong>FBR NTN</strong>, apply for <strong>PSEB Freelancer Registration</strong> (locking in the <strong>0.25% Final Tax Regime</strong> under Sec 154A through June 30, 2029), archive bank <strong>PRCs</strong> for every international credit, and verify Elevate Pay onboarding status.</li>
+<li><strong>Days 170–175 (Mar 26–31) <span class="badge badge-p2">P2</span>:</strong> Assemble your <strong>4-Repository Engineering Packet</strong> (Projects 1–4 + real client delivery metrics + 3 fault post-mortems) and submit tailored applications for <strong>Summer 2027 Pakistani remote/hybrid internships &amp; Junior MLOps / Model Deployment roles</strong> (e.g., CyferSoft, Tether Islamabad/Remote, ImagineArt, Arbisoft, Devsinc, 10Pearls, plus global remote Junior MLOps / LLMOps contracts).</li>
+</ul>
+<hr />
+<h2 id="8-long-term-transition-roadmap-from-commercial-builder-to-ai-inference-engineer-q2-2027-2029">8. Long-Term Transition Roadmap: From Commercial Builder to AI Inference Engineer (Q2 2027 – 2029)</h2>
+<p>You will <strong>never</strong> abandon the commercial skills earned in Dec 2026 – Mar 2027. Instead, you reinvest a modest slice of freelance income ($20–$30/month for rented cloud GPUs) and stack deeper systems layers directly beneath your working production services:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Horizon</th>
+<th>Stage &amp; Priority</th>
+<th>Target Competencies (Preserving Every Required Domain)</th>
+<th>Concrete Milestone &amp; Commercial Leverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Q2 – Q3 2027</strong> <em>(Apr – Sep 2027)</em></td>
+<td><strong>Layer 2: Competitive AI Infrastructure &amp; MLOps <span class="badge badge-p2">P2</span></strong></td>
+<td>• <strong>Linux &amp; OS Foundations:</strong> cgroups, namespaces, virtual memory, process scheduling, I/O bottlenecks.<br>• <strong>Networking:</strong> VPC routing, reverse proxies, load balancing, gRPC/HTTP2, TLS.<br>• <strong>AI Infrastructure &amp; Orchestration:</strong> Kubernetes + Helm + KServe + KEDA queue-depth autoscaling, Terraform/ArgoCD basics, 1 hyperscaler (Azure via Student Pack or AWS).<br>• <strong>Model Serving &amp; Local Runtimes:</strong> Deep vLLM V1 + SGLang tuning, <code>llama.cpp</code> GGUF CPU/GPU layer offloading (<code>-ngl</code>), Prometheus/Grafana production alerting.<br>• <strong>Open-Source Proof:</strong> Submit first 2–3 merged PRs (docs, recipes, benchmark scripts, or bugfixes) to <code>vllm</code>, <code>sglang</code>, <code>guidellm</code>, or <code>litellm</code>.</td>
+<td>Deliver $1,000–$5,000 Path B optimization/eval/gateway contracts <strong>AND</strong> land a Summer 2027 internship or Junior MLOps / Model Deployment Engineer role.</td>
+</tr>
+<tr>
+<td><strong>Q4 2027 – Q2 2028</strong> <em>(Oct 2027 – Jun 2028)</em></td>
+<td><strong>Layer 3: Core Systems, GPU Architecture &amp; Inference Optimization <span class="badge badge-p3">P3</span></strong></td>
+<td>• <strong>Computer Architecture &amp; C/C++ (Original Track 2 Modules 2A &amp; 2B):</strong> Cache hierarchy, SIMD, pointers/ownership, sanitizer-clean C, Modern C++ RAII/concurrency/CMake.<br>• <strong>GPU Architecture &amp; CUDA (Module 2C):</strong> Streaming multiprocessors, warps, HBM bandwidth vs. tensor-core FLOPS, shared-memory tiled matmul, streams/events, CUDA error/race checks.<br>• <strong>Triton &amp; PyTorch Profiling (Module 2D):</strong> Custom fused Triton kernels (LayerNorm/Softmax/pointwise fusion), <code>torch.compile</code>, PyTorch Profiler, <strong>NVIDIA Nsight Systems &amp; Nsight Compute</strong> deep profiling.<br>• <strong>Inference Optimization &amp; Engine Internals (Module 2E):</strong> TensorRT-LLM (PyTorch backend), speculative decoding, multi-LoRA serving, KV-cache quantization/eviction, reading and patching vLLM/llama.cpp execution paths.</td>
+<td>Transition from MLOps/Deployment into <strong>Applied AI Inference Engineer</strong> roles and high-margin ($60–$120/hr) performance engineering consulting.</td>
+</tr>
+<tr>
+<td><strong>H2 2028 – 2029+</strong></td>
+<td><strong>Layer 4: Distributed Multi-GPU Inference &amp; Systems Mastery <span class="badge badge-p3">P3</span></strong></td>
+<td>• <strong>Distributed Systems &amp; Multi-GPU Serving (Module 2F):</strong> Tensor Parallelism (TP), Pipeline Parallelism (PP), Expert Parallelism (EP), NCCL collectives, RDMA/InfiniBand awareness, <strong>NVIDIA Dynamo</strong> disaggregated prefill/decode &amp; KV-aware routing.<br>• <strong>Performance Engineering &amp; Research Reproduction (Module 2G):</strong> Reproducing serving/scheduling/quantization papers with rigorous controlled baselines and published profiling write-ups.</td>
+<td>Full <strong>AI Inference Engineer / AI Systems Engineer</strong> readiness targeting global remote EMEA/US/international infrastructure teams.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-deliverable-9-dual-progress-tracking-framework-curriculum-change-log">9. Deliverable 9: Dual Progress Tracking Framework &amp; Curriculum Change Log</h2>
+<p>Never measure commercial progress by how many hours you studied, and never measure engineering growth by how many proposals you sent. Track <strong>Technical Readiness</strong> and <strong>Commercial Readiness</strong> independently every week using the companion file <code>FIRST_DOLLAR_PROGRESS_TRACKER.md</code> (included below in <strong>Section 10</strong>).</p>
+<h3 id="9-1-dual-scorecard-summary">9.1 Dual Scorecard Summary</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Track</th>
+<th>What It Measures (Weekly 0–100 Score)</th>
+<th>Pass Threshold (Ready to Pitch / Deliver)</th>
+<th>Red-Flag Diagnostic Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Track A: Technical Readiness</strong></td>
+<td>Can you deploy, secure, stress-test, debug, and hand over the service independently? (5 concrete benchmarks: FastAPI SSE+Auth, Docker Compose+LiteLLM+Langfuse, Chaos Failover 0% drops, GPU vLLM swap, 30-min crash/OOM triage).</td>
+<td><strong>&gt;= 80 / 100</strong> by <strong>Dec 19 (Day 73)</strong></td>
+<td>Score &lt; 70 on Dec 19 → Pause outreach for 24h max, fix the exact broken component, do <strong>not</strong> pitch broken tech.</td>
+</tr>
+<tr>
+<td><strong>Track B: Commercial Readiness</strong></td>
+<td>Are you converting skill into legitimate paid work? (Live Repo + Loom + Profiles + Verified Pakistan Payment Rail + Personalized Pitches Sent + Reply Rate + Stage 6–8 Conversions).</td>
+<td><strong>&gt;= 75 / 100</strong> by <strong>Dec 25 (Day 79)</strong>; <strong>Stage 8 (&gt;= $1 Received)</strong> target by <strong>Jan 1, 2027</strong></td>
+<td>&gt;15 pitches with &lt;10% reply rate → Rewrite opening 2 lines &amp; Loom thumbnail immediately. Replies with 0 closes → Offer smaller $50–$100 fixed 48-hr wedge milestone.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9-2-original-curriculum-v1-commercialization-curriculum-v2-change-log">9.2 Original Curriculum (V1) → Commercialization Curriculum (V2) Change Log</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Original V1 Element</th>
+<th>V2 Action</th>
+<th>Exact Placement &amp; Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Days 1–60 (Weeks 1–9 partial)</strong></td>
+<td><strong>PRESERVE 100%</strong></td>
+<td>Retained as completed foundation; FastAPI (Days 50–56), Docker (Days 10–13), vLLM (Days 29–35), and Prometheus (Days 57–60) directly power your Primary Service.</td>
+</tr>
+<tr>
+<td><strong>Standalone <code>PYTHON_MASTERY_CURRICULUM.md</code> (224 days)</strong></td>
+<td><strong>RETIRE / REPLACE</strong></td>
+<td>Replaced with Just-in-Time Systems Python inside FastAPI, <code>httpx</code>, Pydantic, LiteLLM, Modal/RunPod SDKs, and <code>pytest</code>.</td>
+</tr>
+<tr>
+<td><strong>Days 61–63 (Grafana/PromQL &amp; slow-request logs)</strong></td>
+<td><strong>MOVE SLIGHTLY LATER</strong></td>
+<td>Moved to <strong>Days 97–98 (Jan 12–13)</strong> as an upgrade to your live commercial gateway, freeing Dec 7–12 for Ollama/LiteLLM/Langfuse/Nginx.</td>
+</tr>
+<tr>
+<td><strong>Days 64–70 (Quantization &amp; Pareto quality gates)</strong></td>
+<td><strong>MOVE TO MARCH (P2)</strong></td>
+<td>Executed on <strong>Days 145–158 (Mar 1–14)</strong> on free Kaggle Dual T4s as <strong>Portfolio Project 4</strong> with GitHub Actions CI.</td>
+</tr>
+<tr>
+<td><strong>Days 71–91 (Batching, backpressure, fault injection, capacity/cost)</strong></td>
+<td><strong>MOVE TO FEBRUARY (P2)</strong></td>
+<td>Executed on <strong>Days 117–136 (Feb 1–20)</strong> alongside SGLang &amp; GuideLLM as <strong>Portfolio Project 3</strong> to drive Path B consulting authority.</td>
+</tr>
+<tr>
+<td><strong>Days 92–112 (Isolated Academic Capstone)</strong></td>
+<td><strong>REPLACE WITH 4 COMMERCIAL REPOS</strong></td>
+<td>Replaced by 4 revenue-aligned production repositories (Projects 1–4) + real freelance delivery evidence + Summer 2027 internship packet.</td>
+</tr>
+<tr>
+<td><strong>Track 2 (Modules 2A–2G: C, C++, CUDA, Triton, Engine Internals, Distributed, Papers)</strong></td>
+<td><strong>PRESERVE &amp; DEFER (P3)</strong></td>
+<td>Preserved intact for <strong>Q4 2027 – 2029</strong> after commercial cashflow and Layer 2 MLOps/Kubernetes foundations are secured.</td>
+</tr>
+<tr>
+<td><strong>NEW Commercial Modules (Ollama, LiteLLM, Langfuse, Nginx Auth, Modal/RunPod Serverless, Sales/Pakistan Rails)</strong></td>
+<td><strong>INJECT AT P0 (DAYS 61–116)</strong></td>
+<td>Added directly from late-2026 market evidence to unlock legitimate earnings starting Dec 2026 – Jan 2027.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="10-appendix-first-dollar-commercialization-progress-tracker">10. Appendix: First-Dollar Commercialization Progress Tracker</h3>
+<aside class="callout callout-important"><strong>IMPORTANT</strong><br><strong>Golden Measurement Rule:</strong> Measure <strong>Technical Readiness</strong> and <strong>Commercial Readiness</strong> separately. Never count hours studied, GitHub stars, unpaid favors, or sent proposals as earned dollars. <strong>Only Stage 8 (legitimate payment actually received &gt;= $1) counts as achieving your first dollar.</strong></aside>
+<hr />
+<h3 id="1-the-8-stage-first-dollar-funnel-live-status">1. The 8-Stage First-Dollar Funnel (Live Status)</h3>
+<div class="table-wrap"><table class="med-table">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Milestone</th>
+<th>Counts as Earnings?</th>
+<th>Target Date</th>
+<th>Status (<code>[ ]</code> / <code>[x]</code>)</th>
+<th>Concrete Proof / Link / Receipt ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stage 1</strong></td>
+<td><strong>Skill Acquired</strong> (Phase 1 Gate: Ollama + LiteLLM + Redis + Langfuse + Nginx + vLLM swap)</td>
+<td>No</td>
+<td>Dec 12, 2026</td>
+<td style="text-align:center;"><input class="task" type="checkbox"></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Stage 2</strong></td>
+<td><strong>Project Built</strong> (<code>private-llm-gateway-kit</code> green <code>make test</code> &amp; <code>make chaos</code>)</td>
+<td>No</td>
+<td>Dec 17, 2026</td>
+<td style="text-align:center;"><input class="task" type="checkbox"></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Stage 3</strong></td>
+<td><strong>Portfolio Published</strong> (Public GitHub + 2.5-min Loom + Contra + Upwork live)</td>
+<td>No</td>
+<td>Dec 23, 2026</td>
+<td style="text-align:center;"><input class="task" type="checkbox"></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Stage 4</strong></td>
+<td><strong>Proposals / Pitches Sent</strong> (&gt;= 20–30 tailored, non-spam diagnostic pitches)</td>
+<td>No</td>
+<td>Dec 24–30, 2026</td>
+<td style="text-align:center;"><input class="task" type="checkbox"></td>
+<td>Count: <code>0 / 25</code></td>
+</tr>
+<tr>
+<td><strong>Stage 5</strong></td>
+<td><strong>Client Response Received</strong> (Real two-way technical/pricing conversation)</td>
+<td>No</td>
+<td>Dec 26–30, 2026</td>
+<td style="text-align:center;"><input class="task" type="checkbox"></td>
+<td>Replies: <code>0</code></td>
+</tr>
+<tr>
+<td><strong>Stage 6</strong></td>
+<td><strong>Paid Agreement Secured</strong> (Written Micro-SOW + funded escrow or deposit)</td>
+<td>No (Pending)</td>
+<td>Dec 28–30, 2026</td>
+<td style="text-align:center;"><input class="task" type="checkbox"></td>
+<td>Amount: <code>$0</code></td>
+</tr>
+<tr>
+<td><strong>Stage 7</strong></td>
+<td><strong>Paid Work Delivered</strong> (Client approves working solution &amp; handover Loom)</td>
+<td>No (Unsettled)</td>
+<td>Dec 29–31, 2026</td>
+<td style="text-align:center;"><input class="task" type="checkbox"></td>
+<td>Approved: <code>No</code></td>
+</tr>
+<tr>
+<td><strong>Stage 8</strong></td>
+<td><strong>Payment Received (&gt;= USD 1)</strong> (Cleared in PK Bank / Raast / Wise-to-IBAN / Upwork Payout)</td>
+<td><strong>YES — GOAL MET</strong></td>
+<td><strong>Target: Jan 1, 2027</strong> <em>(Fallback: Jan 15–31)</em></td>
+<td style="text-align:center;"><input class="task" type="checkbox"></td>
+<td>Cleared USD/PKR: <code>$0</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="2-track-a-technical-readiness-scorecard-0-100-points">2. Track A: Technical Readiness Scorecard (0–100 Points)</h3>
+<p>Score each item honestly (<code>0</code> = cannot do, <code>10</code> = partial/needs hand-holding, <code>20</code> = can build &amp; debug independently from scratch/docs). <strong>Minimum to accept paid work: 80 / 100.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Competency Benchmark (Verified Independently)</th>
+<th>Target By</th>
+<th>Score (<code>0–20</code>)</th>
+<th>Verification Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Async FastAPI Gateway:</strong> SSE token streaming, client cancel cleanup, Bearer auth (<code>401</code>), Pydantic <code>/v1/extract</code>, <code>/healthz</code>, <code>/readyz</code>, <code>/metrics</code>.</td>
+<td>Dec 14 (Day 68)</td>
+<td><code>/ 20</code></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Docker Compose + Middleware Stack:</strong> Pinned tags, non-root Dockerfile, Ollama + LiteLLM failover (Groq/Gemini) + Redis prompt cache + daily spend cap + Langfuse tracing.</td>
+<td>Dec 16 (Day 70)</td>
+<td><code>/ 20</code></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Security &amp; Nginx Hardening:</strong> Zero exposed internal ports (<code>11434</code>/<code>4000</code>/<code>6379</code>), Nginx <code>proxy_buffering off</code> + rate limiting, clean <code>.env.example</code>, zero leaked secrets.</td>
+<td>Dec 15 (Day 69)</td>
+<td><code>/ 20</code></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Automated Verification &amp; GPU Swap:</strong> Green <code>make test</code> + <code>make chaos</code> (0% dropped requests on container kill) + verified GPU vLLM swap log (Colab Pro / Vast.ai).</td>
+<td>Dec 17 (Day 71)</td>
+<td><code>/ 20</code></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>30-Minute Triage Speed:</strong> Independently diagnose &amp; fix a broken container boot, port conflict, timeout, or CUDA/VRAM OOM using logs + <code>nvidia-smi</code> inside 30 minutes.</td>
+<td>Dec 19 (Day 73)</td>
+<td><code>/ 20</code></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>TOTAL TECHNICAL READINESS</strong></td>
+<td><strong>Pass &gt;= 80</strong></td>
+<td><strong><code>/ 100</code></strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="3-track-b-commercial-readiness-scorecard-0-100-points">3. Track B: Commercial Readiness Scorecard (0–100 Points)</h3>
+<p>Score each item strictly on published, live assets and real buyer actions. <strong>Minimum before Dec 26 Blitz: 75 / 100.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Commercial Readiness Asset / Execution Gate</th>
+<th>Target By</th>
+<th>Score (<code>0–20</code>)</th>
+<th>Live URL / Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Client-Ready Showcase:</strong> Public <code>private-llm-gateway-kit</code> + executive README + <code>FAILURE_MODES.md</code> + <code>CLIENT_RUNBOOK.md</code> + <strong>2.5-min Loom walkthrough</strong>.</td>
+<td>Dec 19 (Day 73)</td>
+<td><code>/ 20</code></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Productized Offers &amp; SOW:</strong> Clear Tier 1 ($50–$200 48-hr fix) &amp; Tier 2 ($250–$600 starter build) offer sheet, 6-question intake, 1-page Micro-SOW, honest exclusion scripts.</td>
+<td>Dec 21 (Day 75)</td>
+<td><code>/ 20</code></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Verified Pakistan Payment &amp; Card Rails:</strong> CNIC-matched 24-char PK IBAN (Wise-to-IBAN &amp; Upwork Direct-to-Bank ready) + local Raast + NayaPay Visa verified + Elevate Pay initiated.</td>
+<td>Dec 22 (Day 76)</td>
+<td><code>/ 20</code></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Live Storefronts:</strong> Commission-free Contra profile + focused Upwork profile (W-8BEN done, zero fake claims) + updated LinkedIn with pinned Loom demo.</td>
+<td>Dec 23 (Day 77)</td>
+<td><code>/ 20</code></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Active Outreach Execution:</strong> Clean-room handover dry-run &lt;45m + &gt;= 20 personalized non-spam pitches/community fixes logged with &lt;= $20 Connects spent.</td>
+<td>Dec 28 (Day 82)</td>
+<td><code>/ 20</code></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>TOTAL COMMERCIAL READINESS</strong></td>
+<td><strong>Pass &gt;= 75</strong></td>
+<td><strong><code>/ 100</code></strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="4-budget-spend-guardrail-tracker-dec-2026-jan-2027">4. Budget &amp; Spend Guardrail Tracker (Dec 2026 – Jan 2027)</h3>
+<p>Keep out-of-pocket costs tiny and strictly tracked. <strong>Hard rule: Terminate every rented GPU immediately after capturing logs.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Monthly Cap</th>
+<th>Actual Spent</th>
+<th>Notes / Safeguard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vast.ai GPU Testing</strong> (vLLM swap + Feb benchmarks)</td>
+<td>$5.00</td>
+<td><code>$0.00</code></td>
+<td>Always destroy instance immediately; never leave idle</td>
+</tr>
+<tr>
+<td><strong>Modal Starter</strong> (Serverless vLLM)</td>
+<td>$0.50 verify + $0 overage</td>
+<td><code>$0.00</code></td>
+<td>Lock <strong>$30.00 hard monthly cap</strong> immediately upon card verify</td>
+</tr>
+<tr>
+<td><strong>RunPod Serverless</strong> (Jan Backup Service)</td>
+<td>$10.00 deposit (~$2–$3 used)</td>
+<td><code>$0.00</code></td>
+<td>Verify <code>0</code> active idle workers after every test</td>
+</tr>
+<tr>
+<td><strong>Upwork Connects</strong> (Dec 26–31 Sprint)</td>
+<td>$15.00 – $20.00 max</td>
+<td><code>$0.00</code></td>
+<td>Never boost bids; enforce 4-filter sniper gate strictly</td>
+</tr>
+<tr>
+<td><strong>Groq / Gemini / Kaggle / GitHub Student Pack</strong></td>
+<td>$0.00</td>
+<td><code>$0.00</code></td>
+<td>Free tiers only</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="5-daily-execution-checklist-december-7-31-sprint-days-61-85">5. Daily Execution Checklist: December 7–31 Sprint (Days 61–85)</h3>
+<h4 id="phase-1-skill-acquisition-dec-7-12">Phase 1: Skill Acquisition (Dec 7–12)</h4>
+<ul>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 61 (Mon, Dec 7):</strong> Free/micro accounts submitted + Dockerized Ollama &amp; Open WebUI working locally + Python streaming test passes.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 62 (Tue, Dec 8):</strong> LiteLLM Proxy live with Ollama → Groq → Gemini automatic failover (0% dropped requests on container stop).</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 63 (Wed, Dec 9):</strong> Redis prompt caching (&gt;80% cached TTFT drop) + hard rate/spend cap blocking cleanly.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 64 (Thu, Dec 10):</strong> Langfuse tracing live (all 10 test requests logged with tokens, latency, fallback &amp; error state).</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 65 (Fri, Dec 11):</strong> Nginx reverse proxy + Bearer auth (<code>401</code>) + rate limit (<code>429</code>) + internal ports locked + non-root Dockerfile.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 66 (Sat, Dec 12) — PHASE 1 GATE:</strong> Day 50–60 FastAPI wrapper integrated + 20-min GPU vLLM drop-in validation logged (Colab Pro / Vast.ai) + GPU terminated.</label></li>
+</ul>
+<h4 id="phase-2-build-demonstrable-proof-dec-13-19">Phase 2: Build Demonstrable Proof (Dec 13–19)</h4>
+<ul>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 67 (Sun, Dec 13):</strong> <code>private-llm-gateway-kit</code> initialized with <code>Makefile</code>, <code>.env.example</code>, pinned Compose profiles, <code>ARCHITECTURE.md</code>.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 68 (Mon, Dec 14):</strong> FastAPI <code>/v1/chat/completions</code> SSE streaming + <code>/v1/extract</code> Pydantic JSON endpoint working in non-root container.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 69 (Tue, Dec 15):</strong> LiteLLM failover + Redis cache + spend cap wired via <code>.env</code> cleanly inside the kit.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 70 (Wed, Dec 16):</strong> Dual observability active (Langfuse traces + Day 60 Prometheus <code>/metrics</code> overlay).</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 71 (Thu, Dec 17):</strong> <code>make test</code> (<code>pytest</code> smoke suite) + <code>make chaos</code> (live container-kill failover) passing 100% + <code>BENCHMARK_EVIDENCE.md</code>.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 72 (Fri, Dec 18):</strong> Client-grade <code>README.md</code>, <code>FAILURE_MODES.md</code> (3 real bugs), <code>CLIENT_RUNBOOK.md</code> verified on a fresh clone.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 73 (Sat, Dec 19) — PHASE 2 GATE:</strong> 2.5-min Loom walkthrough recorded + repo publicly pushed (zero secrets!) &amp; pinned on GitHub.</label></li>
+</ul>
+<h4 id="phase-3-productize-the-skill-dec-20-25">Phase 3: Productize the Skill (Dec 20–25)</h4>
+<ul>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 74 (Sun, Dec 20):</strong> Two-tier <code>SERVICE_OFFERS.md</code> written ($50–$200 48-hr fix wedge + $250–$600 core gateway + strict exclusions).</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 75 (Mon, Dec 21):</strong> 6-question intake, 1-page Micro-SOW &amp; 3 honest boundary scripts written (<code>SCOPING_AND_SOW.md</code>).</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 76 (Tue, Dec 22):</strong> PK Bank 24-char IBAN, Raast, NayaPay Visa, Upwork Direct-to-Bank verified; Elevate Pay initiated.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 77 (Wed, Dec 23):</strong> Contra storefront, Upwork profile (W-8BEN done), and LinkedIn updated with live repo + Loom link.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 78 (Thu, Dec 24):</strong> <code>PROPOSAL_PLAYBOOK.md</code> + <code>LEAD_TRACKER.md</code> ready + 5 genuinely helpful community fixes posted (zero spam).</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 79 (Fri, Dec 25) — PHASE 3 GATE:</strong> Clean-room handover dry-run passed in &lt;45 min (+ optional Modal scale-to-zero vLLM micro-demo).</label></li>
+</ul>
+<h4 id="phase-4-client-acquisition-paid-delivery-dec-26-31">Phase 4: Client Acquisition &amp; Paid Delivery (Dec 26–31)</h4>
+<ul>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 80 (Sat, Dec 26):</strong> 10 personalized pitches to PK/MENA/APAC agencies &amp; indie founders + 3–5 Reddit/Discord fixes + LinkedIn technical post.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 81 (Sun, Dec 27):</strong> 3–5 strict-filter Upwork sniper bids (&lt;= $20 cap, no boosts) + 5 direct pitches + fast warm-lead replies.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 82 (Mon, Dec 28):</strong> Run scoping chats, negotiate fixed 24–48 hr paid micro-milestone ($25–$250), lock fast-clearing payment rail / escrow.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 83 (Tue, Dec 29):</strong> Deliver &amp; test paid micro-project (or send 5 more sniper pitches + 3 custom 90-sec diagnostic Looms to hottest leads).</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 84 (Wed, Dec 30):</strong> Send handover package + 2-min custom Loom + formal milestone release / invoice request.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Day 85 (Thu, Dec 31) — FIRST-DOLLAR GATE:</strong> Honest 8-Stage Funnel audit, archive payment receipt/PRC, write <code>RETROSPECTIVE_DEC2026.md</code>, lock Day 86 kickoff.</label></li>
+</ul>
+<hr />
+<h3 id="6-outreach-conversion-log-weekly-rollup">6. Outreach &amp; Conversion Log (Weekly Rollup)</h3>
+<div class="table-wrap"><table class="wide-table">
+<thead>
+<tr>
+<th>Week</th>
+<th>Direct Pitches Sent</th>
+<th>Upwork Sniper Bids (Connects Used)</th>
+<th>Helpful Community Replies</th>
+<th>Stage 5 Replies (Reply %)</th>
+<th>Stage 6 Paid Agreements</th>
+<th>Stage 8 Cleared Revenue (USD)</th>
+<th>Bottleneck Diagnosed &amp; Next Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dec 24–31 (Days 78–85)</strong></td>
+<td></td>
+<td><code>0 (0 C)</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>$0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Jan 1–14 (Days 86–99)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>$0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Jan 15–31 (Days 100–116)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>$0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Feb 1–28 (Days 117–144)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>$0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Mar 1–31 (Days 145–175)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>$0</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="7-q1-2027-expansion-milestones-jan-mar-2027">7. Q1 2027 Expansion Milestones (Jan–Mar 2027)</h3>
+<ul>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Jan 11 (Day 96):</strong> Portfolio Project 2 (<code>serverless-gpu-inference-kit</code>: Modal + RunPod Serverless + Cold-Start Table + Loom #2) published.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Jan 13 (Day 98):</strong> Grafana/PromQL dashboard + slow-request log correlation added to Project 1 (V1 Days 61–63 absorbed).</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Jan 31 (Day 116):</strong> 1–2 starter paid contracts completed ($150–$600) + first verified client review + cleared bank payout.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Feb 14 (Day 130):</strong> Portfolio Project 3 (<code>llm-inference-benchmark-finops</code>: vLLM vs. SGLang vs. Ollama + GuideLLM + Break-Even Charts) published + Dev.to/LinkedIn article live.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Feb 20 (Day 136):</strong> 3 fault-injection production post-mortems &amp; runbooks published (V1 Days 78–88 absorbed).</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Mar 14 (Day 158):</strong> Portfolio Project 4 (<code>quantization-eval-ci-gate</code> on free Kaggle Dual T4s + GitHub Actions PR gate) published (V1 Days 64–70 absorbed).</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Mar 25 (Day 169):</strong> Rate floor raised to $25–$40/hr (or $800–$2,000 audits); FBR NTN + PSEB Freelancer Registration (0.25% tax) initiated once recurring USD inflows are steady.</label></li>
+<li><label class="task-row"><input class="task" type="checkbox"> <strong>Mar 31 (Day 175):</strong> 4-repo engineering packet submitted to Summer 2027 Pakistani/remote MLOps &amp; Model Deployment internships (CyferSoft, Tether, ImagineArt, Arbisoft, Devsinc, 10Pearls).</label></li>
+</ul>
+</main></div></div><script>
+const checks = [...document.querySelectorAll('.task')];
+const key = 'ai-commercialization-curriculum-v2-checks';
+const saved = JSON.parse(localStorage.getItem(key) || '{}');
+checks.forEach((box, idx) => {
+    box.checked = !!saved[idx];
+    box.addEventListener('change', () => {
+        saved[idx] = box.checked;
+        localStorage.setItem(key, JSON.stringify(saved));
+        updateProgress();
+    });
+});
+function updateProgress() {
+    const done = checks.filter(x => x.checked).length;
+    const pct = checks.length ? Math.round((done / checks.length) * 100) : 0;
+    document.querySelector('.progress-label').textContent = `${pct}% Complete (${done} / ${checks.length} Checks)`;
+    document.querySelector('.progress-fill').style.width = `${pct}%`;
+}
+function resetProgress() {
+    localStorage.removeItem(key);
+    checks.forEach(x => x.checked = false);
+    updateProgress();
+}
+const themeKey = 'ai-commercialization-v2-theme';
+const themeBtn = document.getElementById('theme-toggle');
+function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem(themeKey, t);
+    themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+}
+setTheme(localStorage.getItem(themeKey) || 'light');
+themeBtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+document.getElementById('section-jump').addEventListener('change', (e) => {
+    const val = e.target.value;
+    if (!val) return;
+    const target = [...document.querySelectorAll('main h2, main h3')].find(n => n.textContent.toLowerCase().includes(val.toLowerCase()));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    e.target.value = '';
+});
+
+let matches = [], idx = -1, timer = null;
+const input = document.getElementById('search-input');
+const count = document.getElementById('search-count');
+const prev = document.getElementById('search-prev');
+const next = document.getElementById('search-next');
+const clearBtn = document.getElementById('search-clear');
+
+function clearHighlights() {
+    document.querySelectorAll('mark.search-match').forEach(m => {
+        const p = m.parentNode;
+        p.replaceChild(document.createTextNode(m.textContent), m);
+        p.normalize();
+    });
+    matches = []; idx = -1; count.textContent = ''; prev.disabled = true; next.disabled = true;
+}
+function runSearch(q) {
+    clearHighlights();
+    q = q.trim();
+    if (q.length < 2) return;
+    const main = document.querySelector('main');
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+        acceptNode(n) {
+            if (n.parentElement.closest('script, style, pre')) return NodeFilter.FILTER_REJECT;
+            return n.nodeValue.toLowerCase().includes(q.toLowerCase()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+        }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    const rx = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    nodes.forEach(n => {
+        const span = document.createElement('span');
+        span.innerHTML = n.nodeValue.replace(rx, '<mark class="search-match">$1</mark>');
+        n.parentNode.replaceChild(span, n);
+    });
+    matches = [...document.querySelectorAll('mark.search-match')];
+    if (matches.length) focusMatch(0); else count.textContent = '0/0';
+}
+function focusMatch(i) {
+    matches.forEach(m => m.classList.remove('active'));
+    matches[i].classList.add('active');
+    matches[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    idx = i; count.textContent = `${i + 1}/${matches.length}`;
+    prev.disabled = false; next.disabled = false;
+}
+input.addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => runSearch(e.target.value), 180); });
+input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && matches.length) { e.preventDefault(); focusMatch(e.shiftKey ? (idx - 1 + matches.length) % matches.length : (idx + 1) % matches.length); }
+    if (e.key === 'Escape') { input.value = ''; clearHighlights(); }
+});
+next.addEventListener('click', () => matches.length && focusMatch((idx + 1) % matches.length));
+prev.addEventListener('click', () => matches.length && focusMatch((idx - 1 + matches.length) % matches.length));
+clearBtn.addEventListener('click', () => { input.value = ''; clearHighlights(); input.focus(); });
+updateProgress();
+</script></body></html>
